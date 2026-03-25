@@ -13,7 +13,7 @@ import com.google.common.collect.Lists
 import java.lang.{Float => JFloat}
 import scala.Predef.String
 import net.rrm.ehour.ui.common.wicket.NonEmptyLabel
-import com.google.common.base.Optional
+
 import java.util.{Comparator, Collections}
 
 class ProjectManagerStatusPanel(id: String, project: Project) extends AbstractBasePanel(id) {

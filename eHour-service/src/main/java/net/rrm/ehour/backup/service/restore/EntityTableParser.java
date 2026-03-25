@@ -3,7 +3,8 @@ package net.rrm.ehour.backup.service.restore;
 import net.rrm.ehour.backup.domain.ImportException;
 import net.rrm.ehour.backup.domain.ParseSession;
 import net.rrm.ehour.domain.DomainObject;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLEventReader;
@@ -13,7 +14,7 @@ import javax.xml.stream.events.StartElement;
 import javax.xml.stream.events.XMLEvent;
 
 public class EntityTableParser {
-    private static final Logger LOG = Logger.getLogger(EntityTableParser.class);
+    private static final Logger LOG = LogManager.getLogger(EntityTableParser.class);
 
     private final XMLEventReader xmlReader;
     private final EntityParser entityParser;

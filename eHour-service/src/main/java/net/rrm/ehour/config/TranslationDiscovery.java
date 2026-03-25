@@ -2,11 +2,12 @@ package net.rrm.ehour.config;
 
 import net.rrm.ehour.appconfig.EhourHomeUtil;
 import net.rrm.ehour.appconfig.EhourSystemConfig;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import java.io.File;
 import java.util.*;
 
@@ -17,7 +18,7 @@ import java.util.*;
 @Service
 public class TranslationDiscovery {
     private static final String FILE_PREFIX = "EhourWebApplication";
-    private static final Logger LOG = Logger.getLogger(TranslationDiscovery.class);
+    private static final Logger LOG = LogManager.getLogger(TranslationDiscovery.class);
     private static final Map<String, Locale> LOCALE_MAP = createLocaleMap();
 
     private EhourSystemConfig systemConfig;

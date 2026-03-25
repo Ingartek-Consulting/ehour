@@ -27,12 +27,12 @@ import net.rrm.ehour.timesheet.service.IOverviewTimesheet;
 import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
 import net.rrm.ehour.ui.report.detailed.DetailedReportDataObjectMother;
 import org.apache.wicket.util.tester.FormTester;
-import org.joda.time.LocalDate;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -42,7 +42,7 @@ import static org.junit.Assert.fail;
 import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class TimesheetExportPageTest extends BaseSpringWebAppTester
 {
     @Mock
@@ -56,7 +56,7 @@ public class TimesheetExportPageTest extends BaseSpringWebAppTester
     @Mock
     private ConfigurationService configurationService;
 
-	@Before
+	@BeforeEach
 	public void before() throws Exception {
         getMockContext().putBean("configurationService", configurationService);
         getMockContext().putBean(overviewTimesheet);

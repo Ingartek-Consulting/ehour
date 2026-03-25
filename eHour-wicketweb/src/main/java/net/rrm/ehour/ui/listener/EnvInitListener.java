@@ -1,19 +1,19 @@
 package net.rrm.ehour.ui.listener;
 
 import net.rrm.ehour.appconfig.EhourHomeUtil;
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
-import org.apache.log4j.PropertyConfigurator;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
-import javax.servlet.ServletContextEvent;
-import javax.servlet.ServletContextListener;
+import jakarta.servlet.ServletContextEvent;
+import jakarta.servlet.ServletContextListener;
 
 /**
  * @author thies (Thies Edeling - thies@te-con.nl)
  *         Created on: 1/23/11 - 2:17 AM
  */
 public class EnvInitListener implements ServletContextListener {
-    private static final Logger LOG = Logger.getLogger(EnvInitListener.class);
+    private static final Logger LOG = LogManager.getLogger(EnvInitListener.class);
 
     @Override
     public void contextInitialized(ServletContextEvent sce) {
@@ -41,7 +41,7 @@ public class EnvInitListener implements ServletContextListener {
     }
 
     private void configureLog4j() {
-        PropertyConfigurator.configure(EhourHomeUtil.getFileInConfDir("log4j.properties").getAbsolutePath());
+        // Log4j2 auto-configures from log4j2.xml or log4j2.properties on classpath
     }
 
     @Override

@@ -1,7 +1,7 @@
 package net.rrm.ehour.backup.service.restore;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import javax.xml.stream.XMLEventReader;
 import javax.xml.stream.XMLInputFactory;
@@ -20,7 +20,7 @@ public class ConfigurationParserTest {
     private ConfigurationParser parser;
     private XMLEventReader eventReader;
 
-    @Before
+    @BeforeEach
     public void setUp() throws XMLStreamException {
         String xmlData = "<CONFIGURATION>\n  <CONFIG KEY=\"completeDayHours\">8</CONFIG>\n  <CONFIG KEY=\"showTurnOver\">true</CONFIG>\n" +
                 "  <CONFIG KEY=\"localeLanguage\">en</CONFIG>\n  <CONFIG KEY=\"currency\">Euro</CONFIG>\n  " +

@@ -5,8 +5,8 @@ import net.rrm.ehour.data.DateRange;
 import net.rrm.ehour.domain.Audit;
 import net.rrm.ehour.persistence.dao.AbstractAnnotationDaoTest;
 import net.rrm.ehour.util.DateUtil;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.Calendar;
@@ -28,7 +28,7 @@ public class AuditDaoHibernateImplTest extends AbstractAnnotationDaoTest {
         super("dataset-audit.xml");
     }
 
-    @Before
+    @BeforeEach
     public void before() {
         Calendar cal = new GregorianCalendar();
         cal.set(Calendar.YEAR, 2008);

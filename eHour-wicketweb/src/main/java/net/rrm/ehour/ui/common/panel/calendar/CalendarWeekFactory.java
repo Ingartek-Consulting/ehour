@@ -4,7 +4,7 @@ import net.rrm.ehour.timesheet.service.IOverviewTimesheet;
 import net.rrm.ehour.ui.common.util.WebUtils;
 import net.rrm.ehour.util.DateUtil;
 import org.apache.wicket.spring.injection.annot.SpringBean;
-import org.joda.time.LocalDate;
+import java.time.LocalDate;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -27,12 +27,12 @@ public class CalendarWeekFactory implements Serializable {
         List<CalendarWeek> calendarWeeks = new ArrayList<>();
         thisMonth.setFirstDayOfWeek(firstDayOfWeek);
 
-        List<LocalDate> bookedDays = getOverviewTimesheet().getBookedDaysMonthOverview(userId, thisMonth);
+        List<java.time.LocalDate> bookedDays = getOverviewTimesheet().getBookedDaysMonthOverview(userId, thisMonth);
 
         thisMonth.set(Calendar.DAY_OF_MONTH, 1);
 
         // could have passed in calendar as well but than equals does not work anymore
-        LocalDate thisMonthLocal = new LocalDate(thisMonth.getTime());
+        java.time.LocalDate thisMonthLocal = thisMonth.toInstant().atZone(java.time.ZoneId.systemDefault()).toLocalDate();
 
         int currentMonth = thisMonth.get(Calendar.MONTH);
 

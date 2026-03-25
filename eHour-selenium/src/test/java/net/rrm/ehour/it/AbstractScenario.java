@@ -9,8 +9,8 @@ import org.dbunit.dataset.xml.FlatXmlDataSet;
 import org.dbunit.dataset.xml.FlatXmlDataSetBuilder;
 import org.dbunit.operation.DatabaseOperation;
 import org.hibernate.SessionFactory;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.remote.RemoteWebDriver;
@@ -37,7 +37,7 @@ public abstract class AbstractScenario {
     public ScreenshotTestRule screenshotTestRule;
     private static SessionFactory sessionFactory;
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         if (!initialized) {
             createInMemoryDb();
@@ -98,7 +98,7 @@ public abstract class AbstractScenario {
         }
     }
 
-    @After
+    @AfterEach
     public void quitBrowser() {
         if (Driver != null) {
             try {

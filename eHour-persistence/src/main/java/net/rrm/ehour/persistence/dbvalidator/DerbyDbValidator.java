@@ -26,7 +26,8 @@ import org.apache.ddlutils.io.DatabaseDataIO;
 import org.apache.ddlutils.io.DatabaseIO;
 import org.apache.ddlutils.model.Database;
 import org.apache.derby.jdbc.EmbeddedDataSource;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 
@@ -48,7 +49,7 @@ public class DerbyDbValidator {
 
     public enum DdlType {NONE, CREATE_TABLE, ALTER_TABLE}
 
-    private static final Logger LOGGER = Logger.getLogger(DerbyDbValidator.class);
+    private static final Logger LOGGER = LogManager.getLogger(DerbyDbValidator.class);
 
     private EmbeddedDataSource dataSource;
     private String requiredDbVersion;

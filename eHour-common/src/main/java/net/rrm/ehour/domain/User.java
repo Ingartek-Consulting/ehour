@@ -16,19 +16,18 @@
 
 package net.rrm.ehour.domain;
 
-import com.google.common.base.Optional;
-import org.apache.commons.lang.StringUtils;
-import org.apache.commons.lang.builder.CompareToBuilder;
-import org.apache.commons.lang.builder.EqualsBuilder;
-import org.apache.commons.lang.builder.HashCodeBuilder;
-import org.apache.commons.lang.builder.ToStringBuilder;
+import java.util.Optional;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.builder.CompareToBuilder;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 import org.hibernate.annotations.Type;
-import org.joda.time.DateTimeZone;
 
-import javax.persistence.*;
-import javax.validation.constraints.NotNull;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -134,14 +133,14 @@ public class User extends DomainObject<Integer, User> {
         return this;
     }
 
-    public Optional<DateTimeZone> getTimezone() {
+    public Optional<java.time.ZoneId> getTimezone() {
         for (UserDepartment userDepartment : userDepartments) {
             if (userDepartment.getTimeZone() != null) {
                 return Optional.of(userDepartment.getTimeZone());
             }
         }
 
-        return Optional.absent();
+        return Optional.empty();
     }
 
     public String getFullName() {

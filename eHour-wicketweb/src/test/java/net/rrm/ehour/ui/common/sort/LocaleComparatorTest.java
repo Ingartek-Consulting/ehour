@@ -17,7 +17,7 @@
 package net.rrm.ehour.ui.common.sort;
 
 import net.rrm.ehour.ui.common.sort.LocaleComparator.CompareType;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.Locale;
 

@@ -9,8 +9,8 @@ import net.rrm.ehour.project.service.ProjectService;
 import net.rrm.ehour.ui.DummyUIDataGenerator;
 import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
 import org.apache.wicket.model.CompoundPropertyModel;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -24,7 +24,7 @@ public class AssignmentFormPanelTest extends BaseSpringWebAppTester {
     private ProjectAssignmentService assignmentService;
     private ProjectService projectService;
 
-    @Before
+    @BeforeEach
     public void setup() {
         backingBean = new AssignmentAdminBackingBean();
         backingBean.setProjectAssignment(DummyUIDataGenerator.getProjectAssignment(1));

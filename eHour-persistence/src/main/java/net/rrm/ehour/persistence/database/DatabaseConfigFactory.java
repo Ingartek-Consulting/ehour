@@ -1,7 +1,8 @@
 package net.rrm.ehour.persistence.database;
 
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -11,7 +12,7 @@ import java.net.URISyntaxException;
 
 @Configuration
 public class DatabaseConfigFactory {
-    private static final Logger LOGGER = Logger.getLogger(DatabaseConfigFactory.class);
+    private static final Logger LOGGER = LogManager.getLogger(DatabaseConfigFactory.class);
 
     @Bean
     public DatabaseConfig createDatabaseConfig(@Value("${ehour.database}") String databaseType,

@@ -2,8 +2,9 @@ package net.rrm.ehour.ui.common.converter;
 
 import net.rrm.ehour.report.reports.element.LockableDate;
 import org.apache.wicket.util.convert.IConverter;
-import org.joda.time.LocalDate;
 
+import java.time.ZoneId;
+import java.time.temporal.WeekFields;
 import java.util.Locale;
 
 public class DateToWeekConverter implements IConverter<LockableDate> {
@@ -20,8 +21,11 @@ public class DateToWeekConverter implements IConverter<LockableDate> {
             return "";
         }
 
-        LocalDate partial = new LocalDate(lockableDate.getDate().getTime());
+        java.time.LocalDate localDate = lockableDate.getDate().toInstant()
+                .atZone(ZoneId.systemDefault())
+                .toLocalDate();
 
-        return String.format("%d week %d", partial.getYear(), partial.getWeekOfWeekyear());
+        int weekOfYear = localDate.get(WeekFields.ISO.weekOfWeekBasedYear());
+        return String.format("%d week %d", localDate.getYear(), weekOfYear);
     }
 }

@@ -1,9 +1,8 @@
 package net.rrm.ehour.it.scenario;
 
 import net.rrm.ehour.it.AbstractScenario;
-import org.joda.time.DateTimeConstants;
-import org.joda.time.LocalDate;
-import org.junit.Test;
+
+import org.junit.jupiter.api.Test;
 
 import static net.rrm.ehour.it.driver.EhourApplicationDriver.*;
 import static net.rrm.ehour.it.driver.TimesheetDriver.*;
@@ -16,7 +15,7 @@ public class LockPeriodScenario extends AbstractScenario {
     public void should_create_lock() {
         loginAdmin();
 
-        newLock(new LocalDate(2013, DateTimeConstants.DECEMBER, 1), new LocalDate(2013, DateTimeConstants.DECEMBER, 31));
+        newLock(java.time.LocalDate.of(2013, 12, 1), java.time.LocalDate.of(2013, 12, 31));
 
         submit();
         assertDataSaved();
@@ -26,7 +25,7 @@ public class LockPeriodScenario extends AbstractScenario {
     public void should_create_lock_with_excluded_users() {
         loginAdmin();
 
-        newLock(new LocalDate(2013, DateTimeConstants.DECEMBER, 1), new LocalDate(2013, DateTimeConstants.DECEMBER, 31));
+        newLock(java.time.LocalDate.of(2013, 12, 1), java.time.LocalDate.of(2013, 12, 31));
 
         excludeUser(0);
         submit();
@@ -45,7 +44,7 @@ public class LockPeriodScenario extends AbstractScenario {
     public void should_not_be_able_to_enter_hours_in_locked_period() {
         loginAdmin();
 
-        newLock(new LocalDate(2013, DateTimeConstants.DECEMBER, 1), new LocalDate(2013, DateTimeConstants.DECEMBER, 31));
+        newLock(java.time.LocalDate.of(2013, 12, 1), java.time.LocalDate.of(2013, 12, 31));
         submit();
         assertDataSaved();
 

@@ -39,12 +39,12 @@ import org.apache.wicket.Component;
 import org.apache.wicket.extensions.ajax.markup.html.modal.ModalWindow;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.util.tester.FormTester;
-import org.joda.time.DateTime;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.*;
 
@@ -52,7 +52,7 @@ import static org.junit.Assert.*;
 import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class TimesheetPanelTest extends BaseSpringWebAppTester {
     private static final String TIMESHEET_PATH = "panel:timesheetFrame:timesheetFrame_body:timesheetForm";
     private static final String DAY1_PATH = "blueFrame:blueFrame_body:customers:0:rows:0:days:0";
@@ -73,13 +73,12 @@ public class TimesheetPanelTest extends BaseSpringWebAppTester {
     private TimesheetLockService lockService;
 
 
-    private DateTime jodaNow = DateTime.now().withTimeAtStartOfDay();
-    private Date dateNow = jodaNow.toDate();
-    private GregorianCalendar calNow = jodaNow.toGregorianCalendar();
-    private Date tomorrow = jodaNow.plusDays(1).toDate();
+    private Date dateNow = java.util.Date.from(java.time.LocalDate.now().atStartOfDay(java.time.ZoneId.systemDefault()).toInstant());
+    private GregorianCalendar calNow = new java.util.GregorianCalendar();
+    private Date tomorrow = java.util.Date.from(java.time.LocalDate.now().plusDays(1).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant());
     private final ArrayList<Date> tomorrowAsList = Lists.newArrayList(tomorrow);
 
-    @Before
+    @BeforeEach
     public void setup() {
         getConfig().setCompleteDayHours(8l);
         EhourWebSession.getSession().reloadConfig();
@@ -261,7 +260,7 @@ public class TimesheetPanelTest extends BaseSpringWebAppTester {
         List<Date> lockedDays = tomorrowAsList;
         startWithLockedDays(lockedDays);
 
-        DateRange nextWeekRange = new DateRange(dateNow, jodaNow.plusWeeks(1).toDate());
+        DateRange nextWeekRange = new DateRange(dateNow, java.util.Date.from(java.time.LocalDate.now().plusWeeks(1).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant()));
 
         TimesheetEntry timesheetEntry = TimesheetEntryObjectMother.createTimesheetEntry(1, tomorrow, 5);
         timesheetEntry.setComment("Comment");
@@ -354,7 +353,7 @@ public class TimesheetPanelTest extends BaseSpringWebAppTester {
     }
 
     private WeekOverview withDefaultWeekOverview(List<Date> lockedDates) {
-        DateRange nextWeekRange = new DateRange(dateNow, jodaNow.plusWeeks(1).toDate());
+        DateRange nextWeekRange = new DateRange(dateNow, java.util.Date.from(java.time.LocalDate.now().plusWeeks(1).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant()));
 
         List<TimesheetEntry> entries = Arrays.asList(TimesheetEntryObjectMother.createTimesheetEntry(1, dateNow, 5));
         List<ProjectAssignment> assignments = Arrays.asList(ProjectAssignmentObjectMother.createProjectAssignment(1));

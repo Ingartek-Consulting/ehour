@@ -16,14 +16,14 @@
 
 package net.rrm.ehour.data;
 
-import org.joda.time.DateTime;
-import org.joda.time.Interval;
-import org.junit.Test;
+
+
+import org.junit.jupiter.api.Test;
 
 import java.util.Calendar;
 import java.util.Date;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 
 @SuppressWarnings("deprecation")
@@ -72,13 +72,11 @@ public class DateRangeTest {
     }
 
     @Test
-    public void should_initialize_from_interval() {
-        DateTime start = new DateTime(2012, 1, 2, 11, 15, 0, 0);
-        DateTime end = new DateTime(2012, 1, 7, 11, 15, 0, 0);
+    public void should_initialize_from_dates() {
+        java.util.Date start = java.util.Date.from(java.time.LocalDate.of(2012, 1, 2).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant());
+        java.util.Date end = java.util.Date.from(java.time.LocalDate.of(2012, 1, 7).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant());
 
-        Interval interval = new Interval(start, end);
-
-        DateRange range = new DateRange(interval);
+        DateRange range = new DateRange(start, end);
         Calendar startCal = Calendar.getInstance();
         startCal.setTime(range.getDateStart());
 

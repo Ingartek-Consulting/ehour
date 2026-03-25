@@ -1,15 +1,21 @@
 package net.rrm.ehour.util
 
-import org.joda.time.{DateTimeConstants, Interval, LocalDate}
+import java.time.{DayOfWeek, LocalDate}
+import net.rrm.ehour.data.DateRange
+
+import java.util.Date
 
 object JodaDateUtil {
-  def findWorkDays(interval: Interval):List[LocalDate] = {
-    val dates = enumerate(interval.getStart.toLocalDate, interval.getEnd.toLocalDate)
 
+  def findWorkDays(dateRange: DateRange): List[LocalDate] = {
+    val start = toLocalDate(dateRange.getDateStart)
+    val end = toLocalDate(dateRange.getDateEnd)
+    val dates = enumerate(start, end)
     dates.filterNot(isWeekend)
   }
 
-  def isWeekend(p: LocalDate): Boolean = p.getDayOfWeek == DateTimeConstants.SATURDAY || p.getDayOfWeek == DateTimeConstants.SUNDAY
+  def isWeekend(p: LocalDate): Boolean =
+    p.getDayOfWeek == DayOfWeek.SATURDAY || p.getDayOfWeek == DayOfWeek.SUNDAY
 
   // returns an enumeration of all dates between start and end, including start and end
   def enumerate(start: LocalDate, end: LocalDate): List[LocalDate] = {
@@ -24,4 +30,7 @@ object JodaDateUtil {
 
     aggregate(Nil, start).reverse
   }
+
+  private def toLocalDate(date: Date): LocalDate =
+    date.toInstant.atZone(java.time.ZoneId.systemDefault()).toLocalDate
 }

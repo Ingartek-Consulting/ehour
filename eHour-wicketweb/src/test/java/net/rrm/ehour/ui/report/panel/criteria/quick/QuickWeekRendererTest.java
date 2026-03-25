@@ -19,8 +19,8 @@ package net.rrm.ehour.ui.report.panel.criteria.quick;
 import net.rrm.ehour.config.EhourConfigStub;
 import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
 import org.apache.wicket.Localizer;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.Calendar;
 import java.util.GregorianCalendar;

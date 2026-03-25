@@ -9,11 +9,11 @@ import net.rrm.ehour.config.EhourConfigStub;
 import net.rrm.ehour.domain.*;
 import net.rrm.ehour.persistence.config.dao.ConfigurationDao;
 import org.apache.commons.io.FileUtils;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.core.task.TaskExecutor;
 
 import java.io.File;
@@ -27,7 +27,7 @@ import static org.mockito.Mockito.*;
  * @author thies (Thies Edeling - thies@te-con.nl)
  *         Created on: Nov 13, 2010 - 6:02:34 PM
  */
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class RestoreServiceImplTest {
     @Mock
     private ConfigurationDao configurationDao;
@@ -52,7 +52,7 @@ public class RestoreServiceImplTest {
 
     private EhourConfigStub configStub;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         userRoleParserDao = new UserRoleParserDaoValidatorImpl();
 

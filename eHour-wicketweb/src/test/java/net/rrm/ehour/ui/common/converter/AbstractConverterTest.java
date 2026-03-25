@@ -1,7 +1,7 @@
 package net.rrm.ehour.ui.common.converter;
 
 import net.rrm.ehour.config.EhourConfigStub;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 
 import java.util.Locale;
 
@@ -9,7 +9,7 @@ public abstract class AbstractConverterTest
 {
 	protected EhourConfigStub config;
 	
-	@Before
+	@BeforeEach
 	public final void setup()
 	{
 		config = new EhourConfigStub();

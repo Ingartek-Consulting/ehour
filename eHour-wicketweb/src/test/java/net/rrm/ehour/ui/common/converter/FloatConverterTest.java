@@ -2,8 +2,8 @@ package net.rrm.ehour.ui.common.converter;
 
 import net.rrm.ehour.config.EhourConfigStub;
 import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.Locale;
 
@@ -13,7 +13,7 @@ import static org.junit.Assert.assertEquals;
 public class FloatConverterTest extends BaseSpringWebAppTester {
 	private FloatConverter converter;
 
-	@Before
+	@BeforeEach
 	public void empty_page() throws Exception {
 		getTester().startPage(EmptyPage.class);
 		converter = new FloatConverter();

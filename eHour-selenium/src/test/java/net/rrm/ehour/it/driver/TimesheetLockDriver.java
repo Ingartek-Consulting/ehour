@@ -1,7 +1,7 @@
 package net.rrm.ehour.it.driver;
 
 import net.rrm.ehour.it.WicketBy;
-import org.joda.time.LocalDate;
+
 import org.openqa.selenium.WebElement;
 
 import static net.rrm.ehour.it.AbstractScenario.BASE_URL;

@@ -7,7 +7,8 @@ import net.rrm.ehour.backup.service.DatabaseTruncater;
 import net.rrm.ehour.config.EhourConfig;
 import net.rrm.ehour.persistence.config.dao.ConfigurationDao;
 import net.rrm.ehour.persistence.hibernate.HibernateCache;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.stereotype.Service;
@@ -22,7 +23,7 @@ import javax.xml.stream.XMLEventReader;
  */
 @Service("importService")
 public class RestoreServiceImpl implements RestoreService {
-    private static final Logger LOG = Logger.getLogger(RestoreServiceImpl.class);
+    private static final Logger LOG = LogManager.getLogger(RestoreServiceImpl.class);
 
     private ConfigurationDao configurationDao;
 

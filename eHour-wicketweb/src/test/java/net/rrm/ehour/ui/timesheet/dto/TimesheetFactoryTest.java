@@ -6,8 +6,8 @@ import net.rrm.ehour.data.DateRange;
 import net.rrm.ehour.domain.*;
 import net.rrm.ehour.timesheet.dto.WeekOverview;
 import net.rrm.ehour.util.DateUtil;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.*;
 
@@ -17,7 +17,7 @@ public class TimesheetFactoryTest {
     private static final DateRange RANGE = DateUtil.getDateRangeForWeek(new GregorianCalendar(2012, Calendar.OCTOBER, 8));
     private EhourConfigStub config;
 
-    @Before
+    @BeforeEach
     public void set_up() {
         config = new EhourConfigStub();
         config.setCompleteDayHours(8);

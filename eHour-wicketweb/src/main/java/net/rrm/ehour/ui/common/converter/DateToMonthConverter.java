@@ -2,16 +2,15 @@ package net.rrm.ehour.ui.common.converter;
 
 import net.rrm.ehour.report.reports.element.LockableDate;
 import org.apache.wicket.util.convert.IConverter;
-import org.joda.time.LocalDate;
-import org.joda.time.format.DateTimeFormat;
-import org.joda.time.format.DateTimeFormatter;
 
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 public class DateToMonthConverter implements IConverter<LockableDate> {
     private static final long serialVersionUID = -5004560809428503944L;
 
-    private static final DateTimeFormatter FORMATTER = DateTimeFormat.forPattern("yyyy MMMM");
+    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy MMMM");
 
     @Override
     public LockableDate convertToObject(String value, Locale locale) {
@@ -24,6 +23,9 @@ public class DateToMonthConverter implements IConverter<LockableDate> {
             return "";
         }
 
-        return FORMATTER.print(new LocalDate(lockableDate.getDate().getTime()));
+        return lockableDate.getDate().toInstant()
+                .atZone(ZoneId.systemDefault())
+                .toLocalDate()
+                .format(FORMATTER.withLocale(locale));
     }
 }

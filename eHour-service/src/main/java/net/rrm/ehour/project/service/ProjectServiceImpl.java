@@ -28,7 +28,8 @@ import net.rrm.ehour.report.reports.element.AssignmentAggregateReportElement;
 import net.rrm.ehour.report.service.AggregateReportService;
 import net.rrm.ehour.user.service.UserService;
 import net.rrm.ehour.util.DomainUtil;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,7 +41,7 @@ import java.util.List;
  */
 @Service("projectService")
 public class ProjectServiceImpl implements ProjectService {
-    private static final Logger LOGGER = Logger.getLogger(ProjectServiceImpl.class);
+    private static final Logger LOGGER = LogManager.getLogger(ProjectServiceImpl.class);
 
     private ProjectDao projectDAO;
 

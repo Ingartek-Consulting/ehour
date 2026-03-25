@@ -1,7 +1,8 @@
 package net.rrm.ehour.update;
 
-import com.google.common.base.Optional;
-import org.apache.log4j.Logger;
+import java.util.Optional;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.scheduling.annotation.Scheduled;
 
 import java.util.concurrent.Callable;
@@ -11,7 +12,7 @@ import java.util.concurrent.Future;
 
 public class UpdateService {
 
-    private static final Logger LOGGER = Logger.getLogger(UpdateService.class);
+    private static final Logger LOGGER = LogManager.getLogger(UpdateService.class);
     private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
 
     private String formattedVersion;
@@ -59,7 +60,7 @@ public class UpdateService {
             }
         }
 
-        return Optional.absent();
+        return Optional.empty();
     }
 
     private boolean isLatestVersionNumberValid() {

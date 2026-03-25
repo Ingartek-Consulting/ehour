@@ -16,17 +16,15 @@
 
 package net.rrm.ehour.domain;
 
-import org.apache.commons.lang.builder.CompareToBuilder;
-import org.apache.commons.lang.builder.EqualsBuilder;
-import org.apache.commons.lang.builder.HashCodeBuilder;
-import org.apache.commons.lang.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.CompareToBuilder;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
-import org.hibernate.annotations.Type;
-import org.joda.time.DateTimeZone;
 
-import javax.persistence.*;
-import javax.validation.constraints.NotNull;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import java.util.Set;
 
 // Generated Sep 26, 2006 11:58:17 PM by Hibernate Tools 3.2.0.beta7
@@ -58,8 +56,7 @@ public class UserDepartment extends DomainObject<Integer, UserDepartment> {
     private User manager;
 
     @Column(name = "timezone", nullable = true)
-    @Type(type = "org.jadira.usertype.dateandtime.joda.PersistentDateTimeZoneAsString")
-    private DateTimeZone timeZone;
+    private String timeZoneId;
 
     @ManyToOne(optional = true)
     @JoinColumn(name = "PARENT_DEPARTMENT_ID")
@@ -192,12 +189,12 @@ public class UserDepartment extends DomainObject<Integer, UserDepartment> {
         this.manager = manager;
     }
 
-    public DateTimeZone getTimeZone() {
-        return timeZone;
+    public java.time.ZoneId getTimeZone() {
+        return timeZoneId != null ? java.time.ZoneId.of(timeZoneId) : null;
     }
 
-    public void setTimeZone(DateTimeZone timeZone) {
-        this.timeZone = timeZone;
+    public void setTimeZone(java.time.ZoneId timeZone) {
+        this.timeZoneId = timeZone != null ? timeZone.getId() : null;
     }
 
     public UserDepartment getParentUserDepartment() {

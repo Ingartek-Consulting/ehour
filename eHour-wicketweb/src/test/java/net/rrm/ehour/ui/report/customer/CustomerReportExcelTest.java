@@ -1,7 +1,7 @@
 package net.rrm.ehour.ui.report.customer;
 
 import net.rrm.ehour.ui.report.AbstractReportExcelTest;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class CustomerReportExcelTest extends AbstractReportExcelTest {
     @Test

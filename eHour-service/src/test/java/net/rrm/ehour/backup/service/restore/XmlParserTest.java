@@ -5,7 +5,7 @@ import net.rrm.ehour.backup.domain.ParseSession;
 import net.rrm.ehour.config.ConfigurationItem;
 import net.rrm.ehour.domain.Configuration;
 import net.rrm.ehour.persistence.config.dao.ConfigurationDao;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 

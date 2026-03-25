@@ -6,7 +6,8 @@ import net.rrm.ehour.appconfig.EhourSystemConfig
 import net.rrm.ehour.config.EhourConfig
 import net.rrm.ehour.domain.User
 import org.apache.commons.lang.StringUtils
-import org.apache.log4j.Logger
+import org.apache.logging.log4j.LogManager
+import org.apache.logging.log4j.Logger
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.core.task.TaskExecutor
 import org.springframework.mail.javamail.JavaMailSenderImpl
@@ -35,7 +36,7 @@ trait MailMan {
 @Service
 class MailManSmtpImpl extends MailMan {
 
-  final val LOGGER = Logger.getLogger(classOf[MailManSmtpImpl])
+  final val LOGGER = LogManager.getLogger(classOf[MailManSmtpImpl])
 
   override def sendTestMail(alternativeConfig: EhourConfig) {
     val subject = "eHour test message"

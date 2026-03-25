@@ -23,7 +23,8 @@ import net.rrm.ehour.ui.common.component.ValidatingFormComponentAjaxBehavior;
 import net.rrm.ehour.ui.common.decorator.LoadingSpinnerDecorator;
 import net.rrm.ehour.ui.common.panel.AbstractBasePanel;
 import net.rrm.ehour.ui.common.wicket.Container;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
@@ -42,7 +43,7 @@ import org.apache.wicket.validation.validator.RangeValidator;
 public class MailServerConfigPanel extends AbstractBasePanel<MainConfigBackingBean> {
     private static final long serialVersionUID = 1500312866540540312L;
 
-    private static final Logger LOGGER = Logger.getLogger(MailServerConfigPanel.class);
+    private static final Logger LOGGER = LogManager.getLogger(MailServerConfigPanel.class);
 
     @SpringBean
     private MailMan mailMain;

@@ -2,7 +2,7 @@ package net.rrm.ehour.backup.service.restore.structure;
 
 import com.google.common.collect.Maps;
 import net.rrm.ehour.domain.*;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.Date;
 import java.util.Map;

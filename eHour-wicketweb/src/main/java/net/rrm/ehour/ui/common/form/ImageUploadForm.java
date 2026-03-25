@@ -18,7 +18,8 @@
 package net.rrm.ehour.ui.common.form;
 
 import net.rrm.ehour.persistence.value.ImageLogo;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.apache.sanselan.ImageReadException;
 import org.apache.sanselan.Sanselan;
 import org.apache.wicket.markup.html.form.Form;
@@ -42,7 +43,7 @@ public abstract class ImageUploadForm extends Form<Void> {
     private static final long serialVersionUID = 808442352504816831L;
     private FileUploadField fileUploadField;
 
-    private static final Logger LOGGER = Logger.getLogger(ImageUploadForm.class);
+    private static final Logger LOGGER = LogManager.getLogger(ImageUploadForm.class);
 
     public ImageUploadForm(String id) {
         super(id);

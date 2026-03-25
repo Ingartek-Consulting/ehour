@@ -27,7 +27,8 @@ import net.rrm.ehour.ui.timesheet.model.TimesheetModel;
 import net.rrm.ehour.ui.timesheet.panel.renderer.SectionRenderFactory;
 import net.rrm.ehour.ui.timesheet.panel.renderer.SectionRenderFactoryCollection;
 import net.rrm.ehour.util.DateUtil;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.Component;
 import org.apache.wicket.MarkupContainer;
@@ -72,7 +73,7 @@ public class TimesheetPanel extends AbstractBasePanel<TimesheetContainer> {
     private static final CssResourceReference TIMESHEET_CSS = new CssResourceReference(TimesheetPanel.class, "css/timesheetForm.css");
     public static final String SERVER_MESSAGE_ID = "serverMessage";
 
-    private static final Logger LOGGER = Logger.getLogger(TimesheetPanel.class);
+    private static final Logger LOGGER = LogManager.getLogger(TimesheetPanel.class);
 
     private EhourConfig config;
     private Component serverMsgLabel;

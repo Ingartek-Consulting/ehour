@@ -22,7 +22,8 @@ import net.rrm.ehour.domain.Customer;
 import net.rrm.ehour.exception.ObjectNotUniqueException;
 import net.rrm.ehour.exception.ParentChildConstraintException;
 import net.rrm.ehour.persistence.customer.dao.CustomerDao;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
@@ -38,7 +39,7 @@ public class CustomerServiceImpl implements CustomerService {
     @Autowired
     private CustomerDao customerDAO;
 
-    private static final Logger LOGGER = Logger.getLogger(CustomerServiceImpl.class);
+    private static final Logger LOGGER = LogManager.getLogger(CustomerServiceImpl.class);
 
     public CustomerServiceImpl() {
     }

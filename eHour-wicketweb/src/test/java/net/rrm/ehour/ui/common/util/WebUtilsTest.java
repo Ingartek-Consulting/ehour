@@ -17,7 +17,7 @@
 package net.rrm.ehour.ui.common.util;
 
 import net.rrm.ehour.ui.report.project.ProjectReportPanelTest;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Created on Mar 17, 2009, 7:04:03 AM

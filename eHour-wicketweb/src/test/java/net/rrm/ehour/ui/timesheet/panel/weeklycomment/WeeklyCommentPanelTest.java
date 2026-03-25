@@ -9,12 +9,12 @@ import net.rrm.ehour.ui.timesheet.model.TimesheetContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.TextArea;
 import org.apache.wicket.model.Model;
-import org.joda.time.DateTime;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Date;
 
@@ -24,7 +24,7 @@ import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.eq;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class WeeklyCommentPanelTest extends BaseSpringWebAppTester {
     @Mock
     private TimesheetLockService lockService;
@@ -32,7 +32,7 @@ public class WeeklyCommentPanelTest extends BaseSpringWebAppTester {
     private Date e;
     private Date s;
 
-    @Before
+    @BeforeEach
     public void setup() {
         getMockContext().putBean(lockService);
 

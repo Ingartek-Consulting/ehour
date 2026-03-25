@@ -1,7 +1,7 @@
 package net.rrm.ehour.it.scenario;
 
 import net.rrm.ehour.it.AbstractScenario;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import static net.rrm.ehour.it.driver.AssignmentAdminDriver.assignToProjects;
 import static net.rrm.ehour.it.driver.AssignmentAdminDriver.assignmentExists;

@@ -2,7 +2,7 @@ package net.rrm.ehour.it.scenario;
 
 import net.rrm.ehour.it.AbstractScenario;
 import net.rrm.ehour.it.driver.UserManagementDriver;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import static net.rrm.ehour.it.driver.CustomerManagementDriver.createActiveCustomer;
 import static net.rrm.ehour.it.driver.EhourApplicationDriver.loginAdmin;

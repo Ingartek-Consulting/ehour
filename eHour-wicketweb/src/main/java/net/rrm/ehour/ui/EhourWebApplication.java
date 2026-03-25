@@ -42,7 +42,8 @@ import net.rrm.ehour.ui.report.page.ReportPage;
 import net.rrm.ehour.ui.timesheet.export.TimesheetExportPage;
 import net.rrm.ehour.ui.timesheet.page.MonthOverviewPage;
 import net.rrm.ehour.ui.userprefs.page.UserPreferencePage;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.apache.wicket.*;
 import org.apache.wicket.authorization.IAuthorizationStrategy;
 import org.apache.wicket.authorization.IUnauthorizedComponentInstantiationListener;
@@ -74,7 +75,7 @@ import java.util.Comparator;
  */
 
 public class EhourWebApplication extends AuthenticatedWebApplication {
-    private static final Logger LOGGER = Logger.getLogger(EhourWebApplication.class);
+    private static final Logger LOGGER = LogManager.getLogger(EhourWebApplication.class);
 
     private AuthenticationManager authenticationManager;
     private String version;

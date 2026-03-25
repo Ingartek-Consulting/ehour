@@ -21,7 +21,8 @@ import net.rrm.ehour.ui.common.event.AjaxEventType;
 import net.rrm.ehour.ui.common.event.CommonAjaxEventType;
 import net.rrm.ehour.ui.common.event.PayloadAjaxEvent;
 import net.rrm.ehour.ui.common.model.AdminBackingBean;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.model.IModel;
 
@@ -33,7 +34,7 @@ import org.apache.wicket.model.IModel;
 public abstract class AbstractFormSubmittingPanel<T> extends AbstractAjaxPanel<T>
 {
 	private static final long serialVersionUID = 1L;
-	private	static final Logger LOGGER = Logger.getLogger(AbstractFormSubmittingPanel.class);
+	private	static final Logger LOGGER = LogManager.getLogger(AbstractFormSubmittingPanel.class);
 
 
 	public AbstractFormSubmittingPanel(String id)

@@ -23,8 +23,8 @@ import net.rrm.ehour.persistence.user.dao.UserDao;
 import net.rrm.ehour.persistence.user.dao.UserDepartmentDao;
 import net.rrm.ehour.persistence.user.dao.UserRoleDao;
 import net.rrm.ehour.project.service.ProjectAssignmentManagementService;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.encoding.ShaPasswordEncoder;
 
 import java.util.*;
@@ -39,7 +39,7 @@ public class UserServiceImplTest {
     private UserDepartmentDao userDepartmentDAO;
     private ProjectAssignmentManagementService assignmentService;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         userService = new UserServiceImpl();
         userDAO = mock(UserDao.class);

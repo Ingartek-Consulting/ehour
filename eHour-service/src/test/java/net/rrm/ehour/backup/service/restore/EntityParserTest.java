@@ -5,12 +5,12 @@ import net.rrm.ehour.backup.common.BackupEntityType;
 import net.rrm.ehour.backup.domain.ImportException;
 import net.rrm.ehour.backup.domain.ParseSession;
 import net.rrm.ehour.domain.*;
-import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import javax.xml.stream.XMLEventReader;
 import javax.xml.stream.XMLInputFactory;
@@ -29,7 +29,7 @@ import static org.mockito.Mockito.when;
  *         Created on: Nov 16, 2010 - 11:54:54 PM
  */
 @SuppressWarnings("unchecked")
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class EntityParserTest {
     private EntityParserDaoTestValidator daoValidator;
     private PrimaryKeyCache keyCache;
@@ -38,7 +38,7 @@ public class EntityParserTest {
     @Mock
     private BackupConfig backupConfig;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         keyCache = new PrimaryKeyCache();
         status = new ParseSession();
@@ -134,7 +134,7 @@ public class EntityParserTest {
     }
 
     @Test
-    @Ignore
+    @Disabled
     public void shouldImportManyToMany() throws XMLStreamException, InstantiationException, IllegalAccessException, ImportException {
         UserDepartment department = UserDepartmentObjectMother.createUserDepartment();
 

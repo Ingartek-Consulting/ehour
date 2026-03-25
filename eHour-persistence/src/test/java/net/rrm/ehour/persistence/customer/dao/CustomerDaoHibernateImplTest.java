@@ -3,7 +3,7 @@ package net.rrm.ehour.persistence.customer.dao;
 import net.rrm.ehour.domain.Customer;
 import net.rrm.ehour.domain.CustomerObjectMother;
 import net.rrm.ehour.persistence.dao.AbstractAnnotationDaoTest;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.List;

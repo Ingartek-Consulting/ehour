@@ -2,8 +2,8 @@ package net.rrm.ehour.it.scenario;
 
 import net.rrm.ehour.it.AbstractScenario;
 import net.rrm.ehour.it.WicketBy;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import static net.rrm.ehour.it.driver.EhourApplicationDriver.loginRegularUser;
 import static net.rrm.ehour.it.driver.ItUtil.findElement;
@@ -12,7 +12,7 @@ import static net.rrm.ehour.it.driver.TimesheetDriver.*;
 import static org.junit.Assert.assertEquals;
 
 // TODO should be re-enabled
-@Ignore
+@Disabled
 public abstract class TimesheetScenario extends AbstractScenario {
     @Test
     public void should_book_hours() {

@@ -24,7 +24,7 @@ import java.util.List;
 
 import net.rrm.ehour.project.status.ProjectAssignmentStatus.Status;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class ProjectAssignmentStatusTest
 {

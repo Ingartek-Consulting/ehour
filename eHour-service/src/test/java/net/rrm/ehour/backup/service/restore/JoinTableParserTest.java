@@ -1,7 +1,7 @@
 package net.rrm.ehour.backup.service.restore;
 
 import net.rrm.ehour.backup.config.EhourBackupConfig;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import javax.xml.stream.XMLEventReader;
 import javax.xml.stream.XMLStreamException;

@@ -5,13 +5,13 @@ import net.rrm.ehour.backup.common.BackupConfig;
 import net.rrm.ehour.backup.common.BackupEntityType;
 import net.rrm.ehour.domain.TimesheetEntry;
 import net.rrm.ehour.persistence.backup.dao.RestoreDao;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Matchers;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.mockito.Mockito.*;
 
@@ -19,7 +19,7 @@ import static org.mockito.Mockito.*;
  * @author thies (Thies Edeling - thies@te-con.nl)
  *         Created on: 1/19/11 - 8:54 PM
  */
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class DatabaseTruncaterTest {
     @Mock
     private RestoreDao importDao;
@@ -29,7 +29,7 @@ public class DatabaseTruncaterTest {
 
     private DatabaseTruncater truncater;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         MockitoAnnotations.initMocks(this);
         truncater = new DatabaseTruncater(importDao, backupConfig);

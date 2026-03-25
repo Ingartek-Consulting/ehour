@@ -21,8 +21,8 @@ import net.rrm.ehour.data.AuditReportRequest;
 import net.rrm.ehour.domain.Audit;
 import net.rrm.ehour.domain.UserObjectMother;
 import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.Date;
 
@@ -31,7 +31,7 @@ import static org.mockito.Mockito.when;
 
 public class AuditReportPageTest extends BaseSpringWebAppTester
 {
-	@Before
+	@BeforeEach
 	public void before() throws Exception {
         when(getAuditService().getAuditCount(any(AuditReportRequest.class))).thenReturn(5);
 

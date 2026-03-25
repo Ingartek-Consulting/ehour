@@ -8,11 +8,11 @@ import net.rrm.ehour.config.EhourConfigStub;
 import net.rrm.ehour.config.service.ConfigurationService;
 import net.rrm.ehour.domain.Configuration;
 import net.rrm.ehour.persistence.backup.dao.BackupDao;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.*;
 
@@ -21,7 +21,7 @@ import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class DatabaseBackupServiceImplTest {
     @Mock
     private BackupDao exportDao;
@@ -33,7 +33,7 @@ public class DatabaseBackupServiceImplTest {
 
     private DatabaseBackupServiceImpl service;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         backupConfig = new EhourBackupConfig();
         service = new DatabaseBackupServiceImpl(exportDao, configurationService, backupConfig);

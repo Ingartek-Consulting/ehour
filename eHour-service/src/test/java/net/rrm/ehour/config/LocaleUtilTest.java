@@ -1,7 +1,7 @@
 package net.rrm.ehour.config;
 
-import org.apache.commons.lang.StringUtils;
-import org.junit.Test;
+import org.apache.commons.lang3.StringUtils;
+import org.junit.jupiter.api.Test;
 
 import java.util.Locale;
 

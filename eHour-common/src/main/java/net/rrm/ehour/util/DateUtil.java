@@ -3,12 +3,12 @@
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or (at your option) any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
@@ -18,16 +18,17 @@ package net.rrm.ehour.util;
 
 import net.rrm.ehour.config.EhourConfig;
 import net.rrm.ehour.data.DateRange;
-import org.joda.time.*;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.time.*;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 
 /**
  * Various static methods for date manipulation
  */
-
 public class DateUtil {
     /**
      * Do not instantiate
@@ -41,9 +42,13 @@ public class DateUtil {
      * because the day falls in the previous week.
      */
     public static int getWeekNumberForDate(Date date, int configuredFirstDayOfWeek) {
-        DateTime dateTime = new DateTime(date);
+        LocalDate localDate = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
 
-        return configuredFirstDayOfWeek == Calendar.SUNDAY ? dateTime.plusDays(1).getWeekOfWeekyear() : dateTime.getWeekOfWeekyear();
+        if (configuredFirstDayOfWeek == Calendar.SUNDAY) {
+            localDate = localDate.plusDays(1);
+        }
+        // ISO week number
+        return localDate.get(java.time.temporal.WeekFields.ISO.weekOfWeekBasedYear());
     }
 
     /**
@@ -73,30 +78,24 @@ public class DateUtil {
      * @return
      */
     public static int getDaysInMonth(Calendar calendar) {
-        return getDaysInMonth(new DateTime(calendar));
+        YearMonth yearMonth = YearMonth.of(calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH) + 1);
+        return yearMonth.lengthOfMonth();
     }
-
-    /**
-     * Get days in month
-     *
-     * @param calendar
-     * @return
-     */
-    public static int getDaysInMonth(DateTime calendar) {
-        return calendar.dayOfMonth().getMaximumValue();
-    }
-
 
     /**
      * Converts a calendar to a range covering that month
      *
-     * @return first Calendar object is start of the month, last Calendar object is end of the month
+     * @return DateRange covering start and end of the month
      */
     public static DateRange calendarToMonthRange(Calendar calendar) {
+        LocalDate date = LocalDate.of(
+                calendar.get(Calendar.YEAR),
+                calendar.get(Calendar.MONTH) + 1,
+                1);
 
-        DateTime date = new DateTime(calendar);
-
-        return new DateRange(new Interval(date.withDayOfMonth(1), date.withDayOfMonth(getDaysInMonth(date))));
+        Date start = Date.from(date.atStartOfDay(ZoneId.systemDefault()).toInstant());
+        Date end = Date.from(date.withDayOfMonth(date.lengthOfMonth()).atStartOfDay(ZoneId.systemDefault()).toInstant());
+        return new DateRange(start, end);
     }
 
     /**
@@ -104,17 +103,12 @@ public class DateUtil {
      *
      * @return
      */
-
     public static boolean isDateWithinRange(Date date, DateRange dateRange) {
-        return dateRange.isOpenEnded() || isDateWithinRange(new DateTime(date), dateRange);
-    }
-
-    public static boolean isDateWithinRange(DateTime date, DateRange dateRange) {
-        return dateRange.isOpenEnded() || dateRange.toInterval().contains(date);
+        return dateRange.isOpenEnded() || dateRange.contains(date);
     }
 
     /**
-     * Is calendar within date range ?
+     * Is calendar within date range?
      *
      * @param calendar
      * @param dateRange
@@ -125,19 +119,16 @@ public class DateUtil {
     }
 
     /**
-     * Check whether two dateranges overlap eachother
+     * Check whether two dateranges overlap each other
      */
     public static boolean isDateRangeOverlaps(DateRange rangeA, DateRange rangeB) {
         boolean overlaps;
 
-        boolean includeStart;
-        boolean includeEnd;
-
-        includeStart = rangeA.getDateStart() != null;
-        includeEnd = rangeA.getDateEnd() != null;
+        boolean includeStart = rangeA.getDateStart() != null;
+        boolean includeEnd = rangeA.getDateEnd() != null;
 
         if (includeStart && includeEnd) {
-            overlaps = rangeA.toInterval().overlaps(rangeB.toInterval());
+            overlaps = rangeA.overlaps(rangeB);
         } else if (!includeStart && includeEnd) {
             overlaps = rangeB.getDateStart().before(rangeA.getDateEnd());
         } else if (includeStart && !includeEnd) {
@@ -241,7 +232,6 @@ public class DateUtil {
      * @param date
      * @return
      */
-
     public static Date nullifyTime(Date date) {
         Calendar cal = new GregorianCalendar();
         cal.setTime(date);
@@ -257,7 +247,6 @@ public class DateUtil {
      * @return
      */
     public static void nullifyTime(Calendar cal) {
-        // #1753473: thx to Uriah/umlsdl for pointing this out
         cal.set(Calendar.HOUR_OF_DAY, 0);
         cal.set(Calendar.MINUTE, 0);
         cal.set(Calendar.SECOND, 0);
@@ -270,7 +259,6 @@ public class DateUtil {
      * @param cal
      */
     public static void maximizeTime(Calendar cal) {
-        // #1753473: thx to Uriah/umlsdl for pointing this out
         cal.set(Calendar.HOUR_OF_DAY, 23);
         cal.set(Calendar.MINUTE, 59);
         cal.set(Calendar.SECOND, 59);
@@ -316,13 +304,13 @@ public class DateUtil {
      * @return
      */
     public static Calendar getCalendar(EhourConfig config) {
-        Calendar calendar = new GregorianCalendar(DateTimeZone.getDefault().toTimeZone());
+        Calendar calendar = new GregorianCalendar(TimeZone.getDefault());
         calendar.setFirstDayOfWeek(config.getFirstDayOfWeek());
         return calendar;
     }
 
     /**
-     * Convert date to calendar (why didn't I use Jodatime from the beginning, argh!)
+     * Convert date to calendar
      *
      * @param date
      * @return
@@ -337,7 +325,6 @@ public class DateUtil {
 
     /**
      * Get the dd/mm/yyyy date formatting pattern for a given locale
-     * This is a bit of a hack..
      *
      * @param dateLocale
      * @return the pattern using DateFormatSymbols
@@ -351,23 +338,21 @@ public class DateUtil {
         return SimpleDateFormat.getDateInstance(DateFormat.SHORT, dateLocale).format(date);
     }
 
-    public static String formatDate(DateTime date, Locale dateLocale) {
-        return formatDate(date.toDate(), dateLocale);
-    }
-
     public static String formatDate(LocalDate date, Locale dateLocale) {
-        return formatDate(date.toDateTimeAtStartOfDay(), dateLocale);
+        return DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.SHORT)
+                .withLocale(dateLocale)
+                .format(date);
     }
-
 
     /**
-     * java.util.Calendar.SUNDAY = 1 while in jodatime it's day 7.
+     * java.util.Calendar.SUNDAY = 1 while in ISO week days Sunday is 7.
+     * Converts Calendar day-of-week constant to ISO DayOfWeek value (1=Monday..7=Sunday).
      *
-     * @return
+     * @return ISO day-of-week (1=Monday, 7=Sunday)
      */
     public static int fromCalendarToJodaTimeDayInWeek(int dayInWeek) {
-        int jodatimeDayInWeek = dayInWeek - 1;
-
-        return jodatimeDayInWeek == 0 ? DateTimeConstants.SUNDAY : jodatimeDayInWeek;
+        // Calendar: SUN=1, MON=2..SAT=7
+        // ISO: MON=1..SUN=7
+        return dayInWeek == Calendar.SUNDAY ? 7 : dayInWeek - 1;
     }
 }

@@ -19,7 +19,7 @@ package net.rrm.ehour.timesheet.service;
 import net.rrm.ehour.domain.User;
 import net.rrm.ehour.timesheet.dto.TimesheetOverview;
 import net.rrm.ehour.timesheet.dto.WeekOverview;
-import org.joda.time.LocalDate;
+import java.time.LocalDate;
 
 import java.util.Calendar;
 import java.util.List;

@@ -5,8 +5,8 @@ import net.rrm.ehour.domain.User;
 import net.rrm.ehour.domain.UserObjectMother;
 import net.rrm.ehour.project.service.ProjectAssignmentService;
 import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 
@@ -16,7 +16,7 @@ import static org.mockito.Mockito.when;
 public class AssignmentListPanelTest extends BaseSpringWebAppTester {
     private ProjectAssignmentService assignmentService;
 
-    @Before
+    @BeforeEach
     public void set_up() {
         assignmentService = mock(ProjectAssignmentService.class);
         getMockContext().putBean(assignmentService);

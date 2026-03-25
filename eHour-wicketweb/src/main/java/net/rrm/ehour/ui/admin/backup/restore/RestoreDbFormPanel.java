@@ -14,8 +14,9 @@ import net.rrm.ehour.ui.common.event.AjaxEvent;
 import net.rrm.ehour.ui.common.event.PayloadAjaxEvent;
 import net.rrm.ehour.ui.common.panel.AbstractAjaxPanel;
 import net.rrm.ehour.ui.common.session.EhourWebSession;
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
@@ -43,7 +44,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 public class RestoreDbFormPanel extends AbstractAjaxPanel<Void> {
-    private static final Logger LOGGER = Logger.getLogger(RestoreDbFormPanel.class);
+    private static final Logger LOGGER = LogManager.getLogger(RestoreDbFormPanel.class);
 
     private static final String ID_FEEDBACK = "feedback";
     private static final String ID_RESTORE_BORDER = "restoreBorder";

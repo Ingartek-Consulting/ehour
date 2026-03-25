@@ -26,7 +26,8 @@ import net.rrm.ehour.ui.common.decorator.DemoDecorator;
 import net.rrm.ehour.ui.common.decorator.LoadingSpinnerDecorator;
 import net.rrm.ehour.ui.common.panel.AbstractFormSubmittingPanel;
 import net.rrm.ehour.ui.common.util.WebGeo;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
@@ -45,7 +46,7 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
  */
 public abstract class AbstractConfigPanel extends AbstractFormSubmittingPanel<MainConfigBackingBean> {
     private static final long serialVersionUID = -3129819024578782528L;
-    private static final Logger LOGGER = Logger.getLogger(AbstractConfigPanel.class);
+    private static final Logger LOGGER = LogManager.getLogger(AbstractConfigPanel.class);
 
     private WebComponent serverMessage;
 

@@ -18,7 +18,7 @@ package net.rrm.ehour.audit;
 
 import static org.junit.Assert.assertEquals;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import net.rrm.ehour.audit.service.AuditService;
 import net.rrm.ehour.audittest.service.MockAudit;
@@ -27,13 +27,14 @@ import net.rrm.ehour.audittest.service.MockNonTransactService;
 import net.rrm.ehour.audittest.service.MockService;
 import net.rrm.ehour.domain.AuditActionType;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-@RunWith(SpringJUnit4ClassRunner.class)
+@ExtendWith(SpringExtension.class)
 @ContextConfiguration(locations={"classpath:test-context-audit.xml"})
 public class AuditAspectTest
 {

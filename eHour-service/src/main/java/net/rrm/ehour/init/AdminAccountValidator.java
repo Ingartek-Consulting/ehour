@@ -20,18 +20,19 @@ import net.rrm.ehour.config.EhourConfig;
 import net.rrm.ehour.config.EhourConfigStub;
 import net.rrm.ehour.config.service.ConfigurationService;
 import net.rrm.ehour.user.service.UserService;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 /**
  * Checks whether the admin account is present when eHour is started first
  */
 @Service
 public class AdminAccountValidator {
-    private static final Logger LOGGER = Logger.getLogger(AdminAccountValidator.class);
+    private static final Logger LOGGER = LogManager.getLogger(AdminAccountValidator.class);
 
     @Autowired
     private EhourConfig ehourConfig;

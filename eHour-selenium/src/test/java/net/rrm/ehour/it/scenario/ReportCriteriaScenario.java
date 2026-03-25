@@ -1,9 +1,9 @@
 package net.rrm.ehour.it.scenario;
 
 import net.rrm.ehour.it.AbstractScenario;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.sql.SQLException;
 
@@ -26,7 +26,7 @@ public class ReportCriteriaScenario extends AbstractScenario {
     }
 
     @Override
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         super.setUp();
 
@@ -49,7 +49,7 @@ public class ReportCriteriaScenario extends AbstractScenario {
         loginReportUser();
     }
 
-    @After
+    @AfterEach
     public void logoutAfter() {
         logout();
     }

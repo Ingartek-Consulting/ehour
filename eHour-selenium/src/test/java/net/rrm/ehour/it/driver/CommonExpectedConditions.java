@@ -6,7 +6,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.Select;
 
-import javax.annotation.Nullable;
+import jakarta.annotation.Nullable;
 
 import static net.rrm.ehour.it.AbstractScenario.Driver;
 

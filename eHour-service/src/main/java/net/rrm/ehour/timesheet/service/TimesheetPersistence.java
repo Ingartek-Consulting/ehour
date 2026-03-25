@@ -31,9 +31,9 @@ import net.rrm.ehour.project.status.ProjectAssignmentStatus;
 import net.rrm.ehour.project.status.ProjectAssignmentStatusService;
 import net.rrm.ehour.util.DomainUtil;
 import net.rrm.ehour.util.EhourConstants;
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
-import org.joda.time.Interval;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Service;
@@ -45,7 +45,7 @@ import java.util.*;
 
 @Service
 public class TimesheetPersistence implements IPersistTimesheet, IDeleteTimesheetEntry {
-    private static final Logger LOGGER = Logger.getLogger(TimesheetPersistence.class);
+    private static final Logger LOGGER = LogManager.getLogger(TimesheetPersistence.class);
 
     private TimesheetDao timesheetDAO;
     private TimesheetCommentDao timesheetCommentDAO;
@@ -88,7 +88,7 @@ public class TimesheetPersistence implements IPersistTimesheet, IDeleteTimesheet
 
         List<ProjectAssignmentStatus> errorStatusses = new ArrayList<>();
 
-        Seq<Interval> lockedDatesInRange = timesheetLockService.findLockedDatesInRange(weekRange.getDateStart(), weekRange.getDateEnd(), forUser);
+        Seq<net.rrm.ehour.data.DateRange> lockedDatesInRange = timesheetLockService.findLockedDatesInRange(weekRange.getDateStart(), weekRange.getDateEnd(), forUser);
         List<Date> lockedDates = TimesheetLockService$.MODULE$.intervalToJavaDates(lockedDatesInRange);
 
         for (Map.Entry<ProjectAssignment, List<TimesheetEntry>> entry : timesheetRows.entrySet()) {

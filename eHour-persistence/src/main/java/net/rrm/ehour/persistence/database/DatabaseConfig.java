@@ -1,6 +1,6 @@
 package net.rrm.ehour.persistence.database;
 
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 public class DatabaseConfig {
     public final Database databaseType;

@@ -1,7 +1,7 @@
 package net.rrm.ehour.persistence.dbvalidator;
 
 import org.apache.derby.jdbc.EmbeddedConnectionPoolDataSource;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 

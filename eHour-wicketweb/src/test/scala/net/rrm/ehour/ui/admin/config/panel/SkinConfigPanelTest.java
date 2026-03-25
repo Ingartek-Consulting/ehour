@@ -21,7 +21,7 @@ package net.rrm.ehour.ui.admin.config.panel;
 import net.rrm.ehour.persistence.value.ImageLogo;
 import net.rrm.ehour.ui.admin.config.AbstractMainConfigTest;
 import org.apache.wicket.markup.html.form.Form;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;

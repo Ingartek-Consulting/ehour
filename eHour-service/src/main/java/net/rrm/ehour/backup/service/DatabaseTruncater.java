@@ -7,7 +7,8 @@ import net.rrm.ehour.domain.Configuration;
 import net.rrm.ehour.domain.DomainObject;
 import net.rrm.ehour.domain.MailLog;
 import net.rrm.ehour.persistence.backup.dao.RestoreDao;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,7 +22,7 @@ import java.util.List;
  */
 @Service
 public class DatabaseTruncater {
-    private static final Logger LOG = Logger.getLogger(DatabaseTruncater.class);
+    private static final Logger LOG = LogManager.getLogger(DatabaseTruncater.class);
 
     private RestoreDao restoreDao;
 

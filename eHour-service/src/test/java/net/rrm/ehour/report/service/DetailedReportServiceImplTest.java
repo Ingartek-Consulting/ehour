@@ -28,10 +28,10 @@ import net.rrm.ehour.report.reports.ReportData;
 import net.rrm.ehour.report.reports.element.FlatReportElement;
 import net.rrm.ehour.report.reports.element.FlatReportElementBuilder;
 import net.rrm.ehour.timesheet.service.TimesheetLockService;
-import org.joda.time.DateTime;
-import org.joda.time.Interval;
-import org.junit.Before;
-import org.junit.Test;
+
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import scala.collection.convert.WrapAsScala$;
 
@@ -79,7 +79,7 @@ public class DetailedReportServiceImplTest {
 
     private void provideNoLocks() {
         when(timesheetLockService.findLockedDatesInRange(any(Date.class), any(Date.class)))
-                .thenReturn(WrapAsScala$.MODULE$.asScalaBuffer(Lists.<Interval>newArrayList()));
+                .thenReturn(WrapAsScala$.MODULE$.asScalaBuffer(Lists.<net.rrm.ehour.data.DateRange>newArrayList()));
     }
 
     private void provideNoAssignmentsWithoutBookings() {
@@ -198,15 +198,15 @@ public class DetailedReportServiceImplTest {
 
     @Test
     public void should_add_locked_days_to_detailed_report() {
-        DateTime dateTime = new DateTime(reportCriteria.getReportRange().getDateStart());
-        Interval interval = new Interval(dateTime, dateTime);
+        Date lockDate = reportCriteria.getReportRange().getDateStart();
+        net.rrm.ehour.data.DateRange interval = new net.rrm.ehour.data.DateRange(lockDate, lockDate);
         provideNoAssignmentsWithoutBookings();
 
         when(timesheetLockService.findLockedDatesInRange(any(Date.class), any(Date.class)))
                 .thenReturn(WrapAsScala$.MODULE$.asScalaBuffer(Lists.newArrayList(interval)));
 
         FlatReportElement reportElement = new FlatReportElement();
-        reportElement.setDayDate(dateTime.toDate());
+        reportElement.setDayDate(lockDate);
 
         when(detailedReportDao.getHoursPerDay(any(DateRange.class)))
                 .thenReturn(Arrays.asList(reportElement));

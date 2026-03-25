@@ -16,7 +16,7 @@
 
 package net.rrm.ehour.ui.report.page;
 
-import com.google.common.base.Optional;
+import java.util.Optional;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import net.rrm.ehour.domain.Customer;
@@ -41,8 +41,8 @@ import org.apache.wicket.extensions.markup.html.tabs.AbstractTab;
 import org.apache.wicket.extensions.markup.html.tabs.ITab;
 import org.apache.wicket.markup.html.panel.EmptyPanel;
 import org.apache.wicket.markup.html.panel.Panel;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -61,7 +61,7 @@ public class ReportPageTest extends BaseSpringWebAppTester implements Serializab
 
     private ReportTabs reportTabs;
 
-    @Before
+    @BeforeEach
     public void setup() {
         reportTabs = new ReportTabs(Lists.<ReportTabFactory>newArrayList());
         getMockContext().putBean(reportTabs);
@@ -122,7 +122,7 @@ public class ReportPageTest extends BaseSpringWebAppTester implements Serializab
         tester.assertNoErrorMessage();
     }
 
-    @Before
+    @BeforeEach
     public final void before() throws Exception {
         reportCriteriaService = mock(ReportCriteriaService.class);
         getMockContext().putBean("reportCriteriaService", reportCriteriaService);

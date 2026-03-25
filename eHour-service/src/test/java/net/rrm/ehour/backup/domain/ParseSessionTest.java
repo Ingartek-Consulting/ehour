@@ -2,8 +2,8 @@ package net.rrm.ehour.backup.domain;
 
 import junit.framework.TestCase;
 import net.rrm.ehour.backup.common.BackupEntityType;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static org.mockito.Mockito.mock;
 
@@ -12,7 +12,7 @@ import static org.mockito.Mockito.mock;
  *         Created on: 12/10/10 - 12:26 AM
  */
 public class ParseSessionTest {
-    @Before
+    @BeforeEach
     public void setUp() {
         session = new ParseSession();
     }

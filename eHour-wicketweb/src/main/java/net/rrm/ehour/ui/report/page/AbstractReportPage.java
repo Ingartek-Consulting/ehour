@@ -24,7 +24,8 @@ import net.rrm.ehour.report.service.ReportCriteriaService;
 import net.rrm.ehour.ui.common.page.AbstractBasePage;
 import net.rrm.ehour.ui.common.session.EhourWebSession;
 import net.rrm.ehour.util.DateUtil;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 
@@ -36,7 +37,7 @@ public abstract class AbstractReportPage<T> extends AbstractBasePage<T> {
     @SpringBean
     private ReportCriteriaService reportCriteriaService;
 
-    protected static final Logger LOGGER = Logger.getLogger(AbstractReportPage.class);
+    protected static final Logger LOGGER = LogManager.getLogger(AbstractReportPage.class);
 
     public AbstractReportPage(ResourceModel pageTitle) {
         super(pageTitle, null);

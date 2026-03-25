@@ -18,14 +18,13 @@ package net.rrm.ehour.util;
 
 import net.rrm.ehour.config.EhourConfig;
 import net.rrm.ehour.data.DateRange;
-import org.joda.time.DateTime;
-import org.joda.time.DateTimeConstants;
-import org.joda.time.LocalDate;
-import org.junit.Test;
+
+
+import org.junit.jupiter.api.Test;
 
 import java.util.*;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -62,12 +61,12 @@ public class DateUtilTest {
     }
 
     @Test
-    public void testGetDaysInMonthJoda() {
-        DateTime date = new DateTime(2006, 11, 4, 0, 0, 0, 0);
-        assertEquals(30, DateUtil.getDaysInMonth(date));
+    public void testGetDaysInMonthJavaTime() {
+        java.util.Calendar cal = new GregorianCalendar(2006, 11 - 1, 4);
+        assertEquals(30, DateUtil.getDaysInMonth(cal));
 
-        date = new DateTime(2007, 2, 5, 0, 0, 0, 0);
-        assertEquals(28, DateUtil.getDaysInMonth(date));
+        cal = new GregorianCalendar(2007, 2 - 1, 5);
+        assertEquals(28, DateUtil.getDaysInMonth(cal));
     }
 
     @Test
@@ -340,12 +339,12 @@ public class DateUtilTest {
     }
 
     @Test
-    public void should_convert_calendar_sunday_to_jodatime_sunday() {
-        assertEquals(DateTimeConstants.SUNDAY, DateUtil.fromCalendarToJodaTimeDayInWeek(Calendar.SUNDAY));
+    public void should_convert_calendar_sunday_to_iso_sunday() {
+        assertEquals(7, DateUtil.fromCalendarToJodaTimeDayInWeek(Calendar.SUNDAY));
     }
 
     @Test
-    public void should_convert_calendar_thursday_to_jodatime_thursday() {
+    public void should_convert_calendar_thursday_to_iso_thursday() {
         assertEquals(DateTimeConstants.THURSDAY, DateUtil.fromCalendarToJodaTimeDayInWeek(Calendar.THURSDAY));
     }
 

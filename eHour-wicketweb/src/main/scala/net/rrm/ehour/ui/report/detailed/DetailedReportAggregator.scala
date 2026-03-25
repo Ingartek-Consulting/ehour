@@ -1,62 +1,74 @@
 package net.rrm.ehour.ui.report.detailed
 
+import java.time.{LocalDate, ZoneId}
+import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.{util => ju}
 
 import net.rrm.ehour.report.reports.element.FlatReportElement
 import net.rrm.ehour.ui.common.session.EhourWebSession
 import net.rrm.ehour.util.DateUtil
-import org.apache.commons.lang.builder.HashCodeBuilder
-import org.joda.time.LocalDate
+import org.apache.commons.lang3.builder.HashCodeBuilder
 
-import scala.collection.convert.{WrapAsJava, WrapAsScala}
+import scala.jdk.CollectionConverters._
 
 sealed trait AggregateConverter {
   def toDate(date: Date): Date
   def toString(date: Date): String
+
+  protected def toLocalDate(date: Date): LocalDate =
+    date.toInstant.atZone(ZoneId.systemDefault()).toLocalDate
+
+  protected def toDate(localDate: LocalDate): Date =
+    Date.from(localDate.atStartOfDay(ZoneId.systemDefault()).toInstant)
 }
 
 class ByDay extends AggregateConverter {
   override def toDate(date: Date): Date = date
-  override def toString(date: Date): String = new LocalDate(date.getTime).toString("yyyyMMdd")
+  override def toString(date: Date): String =
+    toLocalDate(date).format(DateTimeFormatter.ofPattern("yyyyMMdd"))
 }
 
 class ByWeek extends AggregateConverter {
-  override def toString(date: Date): String = if (date != null) new LocalDate(date.getTime).toString("yyyyww") else ""
+  override def toString(date: Date): String =
+    if (date != null)
+      toLocalDate(date).format(DateTimeFormatter.ofPattern("yyyyww"))
+    else ""
+
   override def toDate(date: Date): Date = {
-    implicit val weekStart = DateUtil.fromCalendarToJodaTimeDayInWeek(EhourWebSession.getEhourConfig.getFirstDayOfWeek)
-    DateCalculator.toWeekStart(date).toDate
+    implicit val weekStart: Int = DateUtil.fromCalendarToJodaTimeDayInWeek(EhourWebSession.getEhourConfig.getFirstDayOfWeek)
+    toDate(DateCalculator.toWeekStart(date))
   }
 }
 
 class ByMonth extends AggregateConverter {
-  override def toString(date: Date): String = if (date != null) new LocalDate(date.getTime).toString("yyyyMM") else ""
-  override def toDate(date: Date): Date = DateCalculator.toMonthStart(date).toDate
+  override def toString(date: Date): String =
+    if (date != null) toLocalDate(date).format(DateTimeFormatter.ofPattern("yyyyMM")) else ""
+  override def toDate(date: Date): Date = toDate(DateCalculator.toMonthStart(date))
 }
 
 class ByQuarter extends AggregateConverter {
   override def toString(date: Date): String = {
     if (date != null) {
-      val localDate = new LocalDate(date.getTime)
-      val month = localDate.getMonthOfYear
+      val localDate = toLocalDate(date)
+      val month = localDate.getMonthValue
       val q = DateCalculator.inQuarter(month)
       val year = localDate.getYear
-
       s"$year$q"
-    } else
-      ""
+    } else ""
   }
-  override def toDate(date: Date): Date = DateCalculator.toQuarterStart(date).toDate
+  override def toDate(date: Date): Date = toDate(DateCalculator.toQuarterStart(date))
 }
 
 class ByYear extends AggregateConverter {
-  override def toString(date: Date): String = if (date != null) new LocalDate(date.getTime).toString("yyyy") else ""
-  override def toDate(date: Date): Date = DateCalculator.toYearStart(date).toDate
+  override def toString(date: Date): String =
+    if (date != null) toLocalDate(date).format(DateTimeFormatter.ofPattern("yyyy")) else ""
+  override def toDate(date: Date): Date = toDate(DateCalculator.toYearStart(date))
 }
 
 object DetailedReportAggregator {
-  def aggregate(elements: ju.List[FlatReportElement], converter: AggregateConverter): ju  .List[FlatReportElement] = {
-    WrapAsJava.bufferAsJavaList(aggregate(WrapAsScala.asScalaBuffer(elements).toList, converter).toBuffer)
+  def aggregate(elements: ju.List[FlatReportElement], converter: AggregateConverter): ju.List[FlatReportElement] = {
+    aggregate(elements.asScala.toList, converter).asJava
   }
 
   def aggregate(elements: List[FlatReportElement], converter: AggregateConverter): List[FlatReportElement] = {
@@ -91,9 +103,10 @@ object DetailedReportAggregator {
 }
 
 private case class AggregateKey(aggregatedOn: String, baseElement: FlatReportElement) {
-  override def hashCode() = new HashCodeBuilder().append(aggregatedOn).append(baseElement.getAssignmentId).toHashCode
+  override def hashCode(): Int =
+    new HashCodeBuilder().append(aggregatedOn).append(baseElement.getAssignmentId).toHashCode
 
-  override def equals(other: Any) = other match {
+  override def equals(other: Any): Boolean = other match {
     case that: AggregateKey =>
       val id = baseElement.getAssignmentId
       val otherId = that.baseElement.getAssignmentId
