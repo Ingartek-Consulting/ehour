@@ -17,7 +17,7 @@
 package net.rrm.ehour.ui.report.panel;
 
 import com.google.common.base.Joiner;
-import com.google.common.base.Optional;
+import java.util.Optional;
 import net.rrm.ehour.config.EhourConfig;
 import net.rrm.ehour.data.DateRange;
 import net.rrm.ehour.report.criteria.UserSelectedCriteria;
@@ -35,7 +35,7 @@ import net.rrm.ehour.ui.report.GreyReportBorder;
 import net.rrm.ehour.ui.report.model.TreeReportDataProvider;
 import net.rrm.ehour.ui.report.model.TreeReportElement;
 import net.rrm.ehour.ui.report.model.TreeReportModel;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.Component;
 import org.apache.wicket.MarkupContainer;
@@ -289,7 +289,7 @@ public class TreeReportDataPanel extends AbstractBasePanel<ReportData> {
         } else if (columnType == ColumnType.COMMENT) {
             return Optional.of("comment");
         } else {
-            return Optional.absent();
+            return Optional.empty();
         }
     }
 

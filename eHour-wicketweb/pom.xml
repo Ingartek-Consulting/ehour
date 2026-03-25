@@ -69,8 +69,8 @@
     </dependency>
 
     <dependency>
-      <groupId>javax.servlet</groupId>
-      <artifactId>javax.servlet-api</artifactId>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
       <scope>provided</scope>
     </dependency>
 
@@ -112,7 +112,7 @@
     <dependency>
       <groupId>com.googlecode.wicket-jquery-ui</groupId>
       <artifactId>wicket-jquery-ui</artifactId>
-      <version>6.19.1</version>
+      <version>10.3.0</version>
     </dependency>
 
     <dependency>
@@ -120,30 +120,11 @@
       <artifactId>wicket-devutils</artifactId>
       <version>${wicket.version}</version>
     </dependency>
-    <dependency>
-      <groupId>com.thoughtworks.xstream</groupId>
-      <artifactId>xstream</artifactId>
-      <version>[1.4.6,)</version>
-    </dependency>
+
     <dependency>
       <groupId>org.apache.wicket</groupId>
       <artifactId>wicket-spring</artifactId>
       <version>${wicket.version}</version>
-      <exclusions>
-        <exclusion>
-          <groupId>org.springframework</groupId>
-          <artifactId>spring</artifactId>
-        </exclusion>
-        <exclusion>
-          <groupId>asm</groupId>
-          <artifactId>asm</artifactId>
-        </exclusion>
-        <exclusion>
-          <groupId>cglib</groupId>
-          <artifactId>cglib</artifactId>
-        </exclusion>
-
-      </exclusions>
     </dependency>
 
     <dependency>
@@ -164,20 +145,10 @@
       <version>${wicket.version}</version>
     </dependency>
 
-    <dependency>
-      <groupId>org.wicketstuff</groupId>
-      <artifactId>async-task-impl</artifactId>
-      <version>${wicket.version}</version>
-    </dependency>
-
 
     <dependency>
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-api</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.slf4j</groupId>
-      <artifactId>slf4j-log4j12</artifactId>
     </dependency>
     <dependency>
       <groupId>org.apache.poi</groupId>
@@ -192,8 +163,8 @@
       <artifactId>spring-web</artifactId>
     </dependency>
     <dependency>
-      <groupId>org.apache.sanselan</groupId>
-      <artifactId>sanselan</artifactId>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-imaging</artifactId>
     </dependency>
     <dependency>
       <groupId>org.springframework.security</groupId>
@@ -212,22 +183,14 @@
       <artifactId>spring-test</artifactId>
     </dependency>
 
+    <!-- JSON via Jackson (managed by Spring Boot BOM) -->
     <dependency>
-      <groupId>net.liftweb</groupId>
-      <artifactId>lift-json-ext_${scala.major.version}</artifactId>
-      <version>2.6.3</version>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
     </dependency>
-
     <dependency>
-      <groupId>net.liftweb</groupId>
-      <artifactId>lift-json_${scala.major.version}</artifactId>
-      <version>2.6.3</version>
-      <exclusions>
-        <exclusion>
-          <groupId>org.scala-lang</groupId>
-          <artifactId>scala-compiler</artifactId>
-        </exclusion>
-      </exclusions>
+      <groupId>com.fasterxml.jackson.module</groupId>
+      <artifactId>jackson-module-scala_${scala.major.version}</artifactId>
     </dependency>
   </dependencies>
 </project>

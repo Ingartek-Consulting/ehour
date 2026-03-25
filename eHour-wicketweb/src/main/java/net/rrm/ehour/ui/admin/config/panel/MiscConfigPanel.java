@@ -35,7 +35,6 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.apache.wicket.validation.validator.RangeValidator;
-import org.joda.time.DateTimeZone;
 
 import java.text.SimpleDateFormat;
 import java.util.*;
@@ -89,7 +88,7 @@ public class MiscConfigPanel extends AbstractConfigPanel {
         form.add(weekStartsAt);
 
         // Timezone
-        DropDownChoice<String> timezone = new DropDownChoice<>("config.timeZone", Lists.newArrayList(DateTimeZone.getAvailableIDs()));
+        DropDownChoice<String> timezone = new DropDownChoice<>("config.timeZone", new java.util.ArrayList<>(java.time.ZoneId.getAvailableZoneIds()));
         form.add(timezone);
 
         // pm access rights

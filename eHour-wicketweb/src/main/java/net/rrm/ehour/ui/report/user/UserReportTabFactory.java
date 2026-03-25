@@ -1,6 +1,6 @@
 package net.rrm.ehour.ui.report.user;
 
-import com.google.common.base.Optional;
+import java.util.Optional;
 import net.rrm.ehour.report.criteria.ReportCriteria;
 import net.rrm.ehour.ui.common.model.KeyResourceModel;
 import net.rrm.ehour.ui.report.builder.ReportFactory;
@@ -21,7 +21,7 @@ public class UserReportTabFactory implements ReportTabFactory {
                 }
             });
         } else {
-            return Optional.absent();
+            return Optional.empty();
         }
     }
 

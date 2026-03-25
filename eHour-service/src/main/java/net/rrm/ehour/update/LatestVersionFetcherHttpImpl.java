@@ -1,11 +1,12 @@
 package net.rrm.ehour.update;
 
-import com.google.common.base.Optional;
+import java.util.Optional;
 import org.apache.http.client.HttpClient;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.impl.client.BasicResponseHandler;
 import org.apache.http.impl.client.HttpClientBuilder;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -13,7 +14,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class LatestVersionFetcherHttpImpl implements LatestVersionFetcher {
 
-    private static final Logger LOGGER = Logger.getLogger(LatestVersionFetcherHttpImpl.class);
+    private static final Logger LOGGER = LogManager.getLogger(LatestVersionFetcherHttpImpl.class);
 
     private String versionUrl;
 
@@ -41,6 +42,6 @@ public class LatestVersionFetcherHttpImpl implements LatestVersionFetcher {
 
         }
 
-        return Optional.absent();
+        return Optional.empty();
     }
 }

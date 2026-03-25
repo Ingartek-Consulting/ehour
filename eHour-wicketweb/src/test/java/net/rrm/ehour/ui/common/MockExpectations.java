@@ -18,8 +18,7 @@ package net.rrm.ehour.ui.common;
 
 import net.rrm.ehour.timesheet.service.IOverviewTimesheet;
 import net.rrm.ehour.ui.common.session.EhourWebSession;
-import org.joda.time.DateTimeConstants;
-import org.joda.time.LocalDate;
+
 
 import java.util.Arrays;
 import java.util.Calendar;
@@ -46,7 +45,7 @@ public abstract class MockExpectations {
         EhourWebSession session = webApp.getSession();
         session.setNavCalendar(requestedMonth);
 
-        return new LocalDate(2007, DateTimeConstants.DECEMBER, 15);
+        return java.time.LocalDate.of(2007, 12, 15);
     }
 
 

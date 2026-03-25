@@ -20,7 +20,8 @@ package net.rrm.ehour.persistence.derby;
 import javax.sql.DataSource;
 
 import org.apache.derby.jdbc.EmbeddedDataSource;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationListener;
@@ -37,7 +38,7 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class DerbyDbManagerImpl implements ApplicationListener<ContextClosedEvent>, DerbyDbManager {
-    private static final Logger LOGGER = Logger.getLogger(DerbyDbManagerImpl.class);
+    private static final Logger LOGGER = LogManager.getLogger(DerbyDbManagerImpl.class);
 
     @Autowired
     private SessionFactory sessionFactory;

@@ -4,8 +4,8 @@ import net.rrm.ehour.backup.common.BackupEntityType;
 import net.rrm.ehour.backup.domain.ParseSession;
 import net.rrm.ehour.domain.User;
 import net.rrm.ehour.domain.UserRole;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import javax.xml.stream.XMLEventReader;
 import javax.xml.stream.XMLInputFactory;
@@ -25,7 +25,7 @@ public class UserRoleParserTest {
     private ParseSession status;
     private BackupEntityType userRoleBackupEntityType = new BackupEntityType(UserRole.class, "USER_ROLE", 0);
 
-    @Before
+    @BeforeEach
     public void setUp() throws XMLStreamException {
         String xmlData = "<USER_TO_USERROLES>\n  <USER_TO_USERROLE>\n   <ROLE>ROLE_ADMIN</ROLE>\n   <USER_ID>1</USER_ID>\n  </USER_TO_USERROLE>\n  <USER_TO_USERROLE>\n   <ROLE>ROLE_REPORT</ROLE>\n   <USER_ID>1</USER_ID>\n  </USER_TO_USERROLE>\n  <USER_TO_USERROLE>\n   <ROLE>ROLE_ADMIN</ROLE>\n   <USER_ID>2</USER_ID>\n  </USER_TO_USERROLE>\n  <USER_TO_USERROLE>\n   <ROLE>ROLE_CONSULTANT</ROLE>\n   <USER_ID>2</USER_ID>\n  </USER_TO_USERROLE>\n  <USER_TO_USERROLE>\n   <ROLE>ROLE_PROJECTMANAGER</ROLE>\n   <USER_ID>2</USER_ID>\n  </USER_TO_USERROLE>\n  <USER_TO_USERROLE>\n   <ROLE>ROLE_REPORT</ROLE>\n   <USER_ID>2</USER_ID>\n  </USER_TO_USERROLE>\n </USER_TO_USERROLES>";
 

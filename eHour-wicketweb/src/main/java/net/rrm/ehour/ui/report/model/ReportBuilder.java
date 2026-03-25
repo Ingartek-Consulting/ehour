@@ -18,7 +18,8 @@ package net.rrm.ehour.ui.report.model;
 
 import net.rrm.ehour.report.reports.ReportData;
 import net.rrm.ehour.report.reports.element.ReportElement;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +31,7 @@ import java.util.List;
  * @author Thies
  */
 public class ReportBuilder {
-    protected static final Logger logger = Logger.getLogger(ReportBuilder.class);
+    protected static final Logger logger = LogManager.getLogger(ReportBuilder.class);
 
     /**
      * Create report

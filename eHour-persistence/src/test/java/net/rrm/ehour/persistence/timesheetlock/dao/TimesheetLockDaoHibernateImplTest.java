@@ -4,10 +4,9 @@ import com.google.common.collect.Lists;
 import net.rrm.ehour.domain.TimesheetLock;
 import net.rrm.ehour.domain.UserObjectMother;
 import net.rrm.ehour.persistence.dao.AbstractAnnotationDaoTest;
-import org.joda.time.DateTime;
-import org.joda.time.DateTimeConstants;
-import org.junit.Assert;
-import org.junit.Test;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.Date;
@@ -49,33 +48,33 @@ public class TimesheetLockDaoHibernateImplTest extends AbstractAnnotationDaoTest
 
     @Test
     public void shouldFindMatching() {
-        DateTime start = new DateTime(2013, DateTimeConstants.NOVEMBER, 3, 0, 0, 0, 0);
-        List<TimesheetLock> locks = timesheetLockDao.findMatchingLock(start.plusDays(1).toDate(), start.plusDays(3).toDate());
+        java.util.Calendar start = new java.util.GregorianCalendar(2013, 11 - 1, 3);
+        List<TimesheetLock> locks = timesheetLockDao.findMatchingLock(start.plusDays(1).getTime(), start.plusDays(3).getTime());
 
         assertEquals(10, locks.get(0).getLockId().intValue());
     }
 
     @Test
     public void shouldNotFindMatchingBefore() {
-        DateTime start = new DateTime(2013, DateTimeConstants.OCTOBER, 3, 0, 0, 0, 0);
-        List<TimesheetLock> locks = timesheetLockDao.findMatchingLock(start.plusDays(1).toDate(), start.plusDays(3).toDate());
+        java.util.Calendar start = new java.util.GregorianCalendar(2013, 10 - 1, 3);
+        List<TimesheetLock> locks = timesheetLockDao.findMatchingLock(start.plusDays(1).getTime(), start.plusDays(3).getTime());
 
         Assert.assertTrue(locks.isEmpty());
     }
 
     @Test
     public void shouldNotFindMatchingAfter() {
-        DateTime start = new DateTime(2013, DateTimeConstants.DECEMBER, 3, 0, 0, 0, 0);
-        List<TimesheetLock> locks = timesheetLockDao.findMatchingLock(start.plusDays(1).toDate(), start.plusDays(3).toDate());
+        java.util.Calendar start = new java.util.GregorianCalendar(2013, 12 - 1, 3);
+        List<TimesheetLock> locks = timesheetLockDao.findMatchingLock(start.plusDays(1).getTime(), start.plusDays(3).getTime());
 
         Assert.assertTrue(locks.isEmpty());
     }
 
     @Test
     public void shouldFindMatchingOverlap() {
-        DateTime start = new DateTime(2013, DateTimeConstants.DECEMBER, 31, 0, 0, 0, 0);
-        DateTime end = new DateTime(2014, DateTimeConstants.JANUARY, 31, 23, 59, 59, 0);
-        List<TimesheetLock> locks = timesheetLockDao.findMatchingLock(start.toDate(), end.toDate());
+        java.util.Calendar start = new java.util.GregorianCalendar(2013, 12 - 1, 31);
+        java.util.Calendar end = new java.util.GregorianCalendar(2014, 1 - 1, 31);
+        List<TimesheetLock> locks = timesheetLockDao.findMatchingLock(start.getTime(), end.getTime());
 
         assertEquals(20, locks.get(0).getLockId().intValue());
     }

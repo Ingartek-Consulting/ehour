@@ -1,7 +1,8 @@
 package net.rrm.ehour;
 
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -10,7 +11,7 @@ import java.io.IOException;
 import java.util.Properties;
 
 class ServerPropertiesConfigurator {
-    private static final Logger LOGGER = Logger.getLogger(ServerPropertiesConfigurator.class);
+    private static final Logger LOGGER = LogManager.getLogger(ServerPropertiesConfigurator.class);
     private static final String EHOUR_STANDALONE_PORT = "ehour.standalone.port";
 
     ServerConfig configureFromProperties(String filename) throws IOException {

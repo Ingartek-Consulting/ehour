@@ -25,8 +25,8 @@ import net.rrm.ehour.project.service.ProjectAssignmentService;
 import net.rrm.ehour.project.service.ProjectService;
 import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
 import net.rrm.ehour.user.service.UserService;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -39,7 +39,7 @@ public class ProjectManagePageTest extends BaseSpringWebAppTester {
     private UserService userService;
     private CustomerService customerService;
 
-    @Before
+    @BeforeEach
     public void before() throws Exception {
         projectService = mock(ProjectService.class);
         getMockContext().putBean("projectService", projectService);

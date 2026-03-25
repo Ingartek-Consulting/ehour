@@ -3,8 +3,8 @@ package net.rrm.ehour.ui.admin.backup.restore;
 import net.rrm.ehour.backup.domain.ParseSession;
 import net.rrm.ehour.backup.service.restore.RestoreService;
 import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
@@ -13,7 +13,7 @@ import org.mockito.MockitoAnnotations;
  *         Created on: 12/12/10 - 12:49 AM
  */
 public class RestoreDbPanelTest extends BaseSpringWebAppTester {
-    @Before
+    @BeforeEach
     public void initMock() {
         MockitoAnnotations.initMocks(this);
         getMockContext().putBean("restoreService", importService);

@@ -1,8 +1,8 @@
 package net.rrm.ehour.backup.service.restore;
 
 import net.rrm.ehour.domain.*;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -12,7 +12,7 @@ import static org.junit.Assert.assertEquals;
 public class EntityParserDaoValidatorImplTest {
     private EntityParserDaoValidatorImpl subject;
 
-    @Before
+    @BeforeEach
     public void set_up() {
         subject = new EntityParserDaoValidatorImpl();
     }

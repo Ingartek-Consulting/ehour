@@ -18,8 +18,8 @@ package net.rrm.ehour.sort;
 
 import net.rrm.ehour.domain.ProjectAssignmentObjectMother;
 import net.rrm.ehour.report.reports.element.AssignmentAggregateReportElement;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static org.junit.Assert.assertTrue;
 

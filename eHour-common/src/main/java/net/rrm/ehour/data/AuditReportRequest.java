@@ -18,7 +18,7 @@ package net.rrm.ehour.data;
 
 import net.rrm.ehour.domain.AuditType;
 import net.rrm.ehour.report.criteria.UserSelectedCriteria;
-import org.apache.commons.lang.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 
 /**
  * 

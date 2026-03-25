@@ -26,11 +26,11 @@ import net.rrm.ehour.report.criteria.ReportCriteria;
 import net.rrm.ehour.report.criteria.ReportCriteriaUpdateType;
 import net.rrm.ehour.report.criteria.UserSelectedCriteria;
 import net.rrm.ehour.timesheet.service.TimesheetLockService;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import scala.Tuple2;
 import scala.collection.immutable.List$;
 
@@ -44,7 +44,7 @@ import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class ReportCriteriaServiceImplTest {
     private ReportCriteriaServiceImpl reportCriteriaService;
 
@@ -72,7 +72,7 @@ public class ReportCriteriaServiceImplTest {
     @Mock
     private ProjectDao projectDao;
 
-    @Before
+    @BeforeEach
     public void setup() {
         reportCriteriaService = new ReportCriteriaServiceImpl(reportAggregatedDAO,
                 customerAndProjectCriteriaFilter, userAndDepartmentCriteriaFilter, individualUserCriteriaSync, timesheetLockService,

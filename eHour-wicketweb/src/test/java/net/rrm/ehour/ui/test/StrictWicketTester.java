@@ -16,7 +16,7 @@
 
 package net.rrm.ehour.ui.test;
 
-import com.google.common.base.Optional;
+import java.util.Optional;
 import com.google.common.collect.Lists;
 import org.apache.wicket.Component;
 import org.apache.wicket.IEventDispatcher;
@@ -85,7 +85,7 @@ public class StrictWicketTester extends WicketTester {
                 }
             }
 
-            return Optional.absent();
+            return Optional.empty();
         }
 
         public static class InterceptedEvent {

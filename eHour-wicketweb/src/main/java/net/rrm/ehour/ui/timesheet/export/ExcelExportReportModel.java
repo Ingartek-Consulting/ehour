@@ -27,7 +27,8 @@ import net.rrm.ehour.sort.ProjectAssignmentComparator;
 import net.rrm.ehour.ui.common.report.AbstractReportModel;
 import net.rrm.ehour.ui.common.util.WebUtils;
 import net.rrm.ehour.util.DateUtil;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 
 import java.text.ParseException;
@@ -41,7 +42,7 @@ import static org.springframework.util.Assert.notNull;
 
 public class ExcelExportReportModel extends AbstractReportModel {
     private static final long serialVersionUID = -8062083697181324496L;
-    private static final Logger LOGGER = Logger.getLogger(ExcelExportReportModel.class);
+    private static final Logger LOGGER = LogManager.getLogger(ExcelExportReportModel.class);
 
     @SpringBean
     private DetailedReportService detailedReportService;

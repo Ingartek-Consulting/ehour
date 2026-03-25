@@ -6,13 +6,14 @@ import net.rrm.ehour.domain.UserRole;
 import net.rrm.ehour.persistence.project.dao.ProjectDao;
 import net.rrm.ehour.persistence.user.dao.UserDao;
 import net.rrm.ehour.project.service.ProjectService;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import java.util.List;
 
 /**
@@ -21,7 +22,7 @@ import java.util.List;
  */
 @Service
 public class MissingPmRoleValidator {
-    private static final Logger LOGGER = Logger.getLogger(MissingPmRoleValidator.class);
+    private static final Logger LOGGER = LogManager.getLogger(MissingPmRoleValidator.class);
 
     @Autowired
     private ProjectDao projectDao;

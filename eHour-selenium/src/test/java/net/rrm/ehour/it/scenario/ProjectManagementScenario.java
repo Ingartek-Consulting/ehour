@@ -2,8 +2,8 @@ package net.rrm.ehour.it.scenario;
 
 import net.rrm.ehour.it.AbstractScenario;
 import net.rrm.ehour.it.driver.CustomerManagementDriver;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import static net.rrm.ehour.it.driver.AssignmentAdminDriver.assignToProject;
 import static net.rrm.ehour.it.driver.CustomerManagementDriver.createActiveCustomer;
@@ -23,7 +23,7 @@ public class ProjectManagementScenario  extends AbstractScenario {
     }
 
     @Test
-    @Ignore
+    @Disabled
     public void modify_assignment() {
         loginAdmin();
         loadUserManagement();

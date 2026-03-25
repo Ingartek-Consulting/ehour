@@ -22,11 +22,11 @@ import net.rrm.ehour.config.LocaleUtil;
 import net.rrm.ehour.config.PmPrivilege;
 import net.rrm.ehour.domain.AuditType;
 import org.apache.commons.configuration.DatabaseConfiguration;
-import org.apache.commons.lang.builder.ToStringBuilder;
-import org.apache.commons.lang.builder.ToStringStyle;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.SessionFactory;
-import org.joda.time.DateTimeZone;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.orm.hibernate4.SessionFactoryUtils;
 import org.springframework.stereotype.Service;
@@ -42,14 +42,14 @@ import static net.rrm.ehour.config.ConfigurationItem.*;
  */
 @Service("eHourConfig")
 public class EhourConfigJdbc extends DatabaseConfiguration implements EhourConfig {
-    private static final Logger LOG = Logger.getLogger(EhourConfigJdbc.class);
+    private static final Logger LOG = LogManager.getLogger(EhourConfigJdbc.class);
 
     private Boolean demoMode;
     private String[] availableTranslations;
     private Boolean initialized;
     private AuditType auditType;
 
-    private String systemConfiguredTimezone = DateTimeZone.getDefault().getID();
+    private String systemConfiguredTimezone = java.util.TimeZone.getDefault().getID();
 
     @Autowired
     public EhourConfigJdbc(SessionFactory sessionFactory) {

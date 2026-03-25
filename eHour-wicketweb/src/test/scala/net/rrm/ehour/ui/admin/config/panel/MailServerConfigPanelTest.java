@@ -24,8 +24,8 @@ import net.rrm.ehour.ui.admin.config.MainConfigBackingBean;
 import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.util.tester.FormTester;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.mock;
@@ -40,7 +40,7 @@ public class MailServerConfigPanelTest extends BaseSpringWebAppTester {
 
     private MailMan mailMan;
 
-    @Before
+    @BeforeEach
     public void init_mocks() throws Exception {
         mailMan = mock(MailMan.class);
 

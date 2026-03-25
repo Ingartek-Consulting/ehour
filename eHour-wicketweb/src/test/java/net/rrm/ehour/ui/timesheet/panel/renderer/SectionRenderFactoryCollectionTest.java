@@ -4,7 +4,7 @@ import com.google.common.collect.Lists;
 import net.rrm.ehour.ui.timesheet.model.TimesheetContainer;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import static org.junit.Assert.assertEquals;
 

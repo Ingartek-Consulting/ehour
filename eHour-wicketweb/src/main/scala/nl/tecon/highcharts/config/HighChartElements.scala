@@ -1,7 +1,5 @@
 package nl.tecon.highcharts.config
 
-import org.joda.time.DateTime
-
 
 object Alignment extends Enumeration {
   type Type = Value
@@ -84,7 +82,7 @@ case class PlotOptions(series: Option[PlotOptionsSeries] = None,
                         )
 
 case class PlotOptionsSeries(shadow: Option[Boolean] = None,
-                             pointStart: Option[DateTime] = None,
+                             pointStart: Option[java.time.Instant] = None,
                              pointInterval: Option[Int] = None,
                              marker: Option[Marker] = None,
                              pointWidth: Option[Int] = None,

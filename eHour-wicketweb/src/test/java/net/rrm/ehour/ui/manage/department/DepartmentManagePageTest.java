@@ -20,8 +20,8 @@ import net.rrm.ehour.domain.UserDepartment;
 import net.rrm.ehour.exception.ObjectNotFoundException;
 import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
 import net.rrm.ehour.user.service.UserService;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,7 +32,7 @@ public class DepartmentManagePageTest extends BaseSpringWebAppTester
 {
 	private UserService	userService;
 	
-	@Before
+	@BeforeEach
 	public void before() throws Exception
 	{
 		userService = mock(UserService.class);

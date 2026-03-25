@@ -16,7 +16,7 @@
 
 package net.rrm.ehour.ui.common.util;
 
-import com.google.common.base.Optional;
+import java.util.Optional;
 import net.rrm.ehour.domain.UserRole;
 import net.rrm.ehour.ui.admin.config.MainConfigPage;
 import net.rrm.ehour.ui.manage.customer.CustomerManagePage;

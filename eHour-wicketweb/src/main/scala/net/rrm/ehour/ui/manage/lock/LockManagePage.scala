@@ -18,7 +18,6 @@ import org.apache.wicket.markup.html.panel.Panel
 import org.apache.wicket.model.{Model, ResourceModel}
 import org.apache.wicket.request.resource.CssResourceReference
 import org.apache.wicket.spring.injection.annot.SpringBean
-import org.joda.time.DateTime
 
 class LockManagePage extends AbstractTabbedManagePage[LockAdminBackingBean](new ResourceModel("op.lock.admin.title"),
   new ResourceModel("op.lock.admin.addLock.header"),
@@ -106,8 +105,8 @@ class LockManagePage extends AbstractTabbedManagePage[LockAdminBackingBean](new 
   }
 
   protected def getNewAddBaseBackingBean: LockAdminBackingBean = {
-    val start = new DateTime().withDayOfMonth(1).toDate
-    val end = new DateTime().withDayOfMonth(1).plusMonths(1).minusDays(1).toDate
+    val start = java.util.Date.from(java.time.LocalDate.now().withDayOfMonth(1).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant)
+    val end = java.util.Date.from(java.time.LocalDate.now().withDayOfMonth(1).plusMonths(1).minusDays(1).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant)
     new LockAdminBackingBean(new TimesheetLock(start, end)).updateName(EhourWebSession.getEhourConfig.getFormattingLocale)
   }
 

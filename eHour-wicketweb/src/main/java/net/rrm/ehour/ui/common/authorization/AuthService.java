@@ -18,7 +18,8 @@ package net.rrm.ehour.ui.common.authorization;
 
 import net.rrm.ehour.domain.User;
 import net.rrm.ehour.user.service.UserService;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -32,7 +33,7 @@ import org.springframework.stereotype.Service;
 public class AuthService implements UserDetailsService {
     @Autowired
     private UserService userService;
-    private static final Logger LOGGER = Logger.getLogger(AuthService.class);
+    private static final Logger LOGGER = LogManager.getLogger(AuthService.class);
 
     /**
      * Get user by username (acegi)

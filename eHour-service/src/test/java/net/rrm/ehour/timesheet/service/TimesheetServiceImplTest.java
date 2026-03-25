@@ -26,13 +26,13 @@ import net.rrm.ehour.report.reports.element.AssignmentAggregateReportElement;
 import net.rrm.ehour.report.service.AggregateReportService;
 import net.rrm.ehour.timesheet.dto.BookedDay;
 import net.rrm.ehour.util.DateUtil;
-import org.joda.time.Interval;
-import org.joda.time.LocalDate;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import scala.collection.immutable.Vector;
 
 import java.util.*;
@@ -42,7 +42,7 @@ import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.*;
 
 @SuppressWarnings({"deprecation"})
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class TimesheetServiceImplTest {
     private TimesheetServiceImpl timesheetService;
 
@@ -64,7 +64,7 @@ public class TimesheetServiceImplTest {
     @Mock
     private TimesheetLockService timesheetLockService;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         timesheetService = new TimesheetServiceImpl(timesheetDAO, timesheetCommentDAO, timesheetLockService,
                 aggregateReportService, projectAssignmentService, config);

@@ -17,7 +17,7 @@
 package net.rrm.ehour.util;
 
 import net.rrm.ehour.domain.Project;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;

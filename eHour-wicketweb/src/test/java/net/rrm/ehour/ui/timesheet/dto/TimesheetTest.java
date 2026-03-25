@@ -1,6 +1,6 @@
 package net.rrm.ehour.ui.timesheet.dto;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.Date;

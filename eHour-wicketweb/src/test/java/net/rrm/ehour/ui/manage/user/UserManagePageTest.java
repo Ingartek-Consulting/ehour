@@ -24,18 +24,18 @@ import net.rrm.ehour.exception.ObjectNotFoundException;
 import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
 import net.rrm.ehour.user.service.UserService;
 import org.apache.wicket.authroles.authorization.strategies.role.Roles;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class UserManagePageTest extends BaseSpringWebAppTester {
     @Mock
     private UserService userService;
@@ -46,7 +46,7 @@ public class UserManagePageTest extends BaseSpringWebAppTester {
         // dont start it
     }
 
-    @Before
+    @BeforeEach
     public void setup_userservice() throws Exception {
         super.setUp();
         getMockContext().putBean("userService", userService);

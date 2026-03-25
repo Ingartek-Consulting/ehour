@@ -6,19 +6,19 @@ import org.apache.wicket.extensions.ajax.markup.html.AjaxLazyLoadPanel;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.util.file.File;
 import org.apache.wicket.util.tester.FormTester;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.Assert.fail;
 import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.*;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class RestoreDbFormPanelTest extends BaseSpringWebAppTester {
 
     public static final String SUBMIT_PATH = "frame:frame_body:restoreBorder:restoreBorder_body:form:submit";
@@ -30,7 +30,7 @@ public class RestoreDbFormPanelTest extends BaseSpringWebAppTester {
         return tester.startComponentInPage(RestoreDbFormPanel.class);
     }
 
-    @Before
+    @BeforeEach
     public void initMock() {
         MockitoAnnotations.initMocks(this);
         getMockContext().putBean(restoreService);

@@ -34,8 +34,9 @@ import net.rrm.ehour.report.service.AggregateReportService;
 import net.rrm.ehour.timesheet.service.IDeleteTimesheetEntry;
 import net.rrm.ehour.util.DateUtil;
 import net.rrm.ehour.util.DomainUtil;
-import org.apache.commons.lang.Validate;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.Validate;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.encoding.MessageDigestPasswordEncoder;
@@ -49,7 +50,7 @@ import java.util.*;
  */
 @Service("userService")
 public class UserServiceImpl implements UserService {
-    private static final Logger LOGGER = Logger.getLogger(UserServiceImpl.class);
+    private static final Logger LOGGER = LogManager.getLogger(UserServiceImpl.class);
 
     @Autowired
     private UserDao userDAO;

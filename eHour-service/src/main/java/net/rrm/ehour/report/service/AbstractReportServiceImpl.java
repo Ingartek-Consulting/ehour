@@ -29,7 +29,6 @@ import net.rrm.ehour.report.reports.ReportData;
 import net.rrm.ehour.report.reports.element.ProjectStructuredReportElement;
 import net.rrm.ehour.timesheet.service.TimesheetLockService;
 import net.rrm.ehour.timesheet.service.TimesheetLockService$;
-import org.joda.time.Interval;
 import scala.collection.Seq;
 
 import java.util.Date;
@@ -62,7 +61,7 @@ public abstract class AbstractReportServiceImpl<RE extends ProjectStructuredRepo
 
         DateRange reportRange = reportCriteria.getReportRange();
 
-        Seq<Interval> lockedDatesAsIntervals = lockService.findLockedDatesInRange(reportRange.getDateStart(), reportRange.getDateEnd());
+        Seq<net.rrm.ehour.data.DateRange> lockedDatesAsIntervals = lockService.findLockedDatesInRange(reportRange.getDateStart(), reportRange.getDateEnd());
         List<Date> lockedDates = TimesheetLockService$.MODULE$.intervalToJavaDates(lockedDatesAsIntervals);
 
         List<RE> allReportElements = generateReport(userSelectedCriteria, lockedDates, reportRange);

@@ -28,7 +28,8 @@ import net.rrm.ehour.persistence.config.dao.BinaryConfigurationDao;
 import net.rrm.ehour.persistence.config.dao.ConfigurationDao;
 import net.rrm.ehour.persistence.value.ImageLogo;
 import net.rrm.ehour.user.service.UserService;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -59,7 +60,7 @@ public class ConfigurationServiceImpl implements ConfigurationService {
     @Autowired
     private UserService userService;
 
-    private static final Logger LOGGER = Logger.getLogger(ConfigurationServiceImpl.class);
+    private static final Logger LOGGER = LogManager.getLogger(ConfigurationServiceImpl.class);
 
     @Transactional
     @Auditable(actionType = AuditActionType.UPDATE)

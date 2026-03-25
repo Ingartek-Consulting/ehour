@@ -5,7 +5,8 @@ import net.rrm.ehour.appconfig.EhourHomeUtil;
 import net.rrm.ehour.persistence.database.Database;
 import net.rrm.ehour.persistence.database.DatabaseConfig;
 import org.apache.derby.jdbc.EmbeddedConnectionPoolDataSource;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.SessionFactory;
 import org.hibernate.cache.ehcache.EhCacheRegionFactory;
 import org.hibernate.cfg.AvailableSettings;
@@ -31,7 +32,7 @@ import java.util.Properties;
 public class HibernateConfiguration {
     protected static final PathMatchingResourcePatternResolver RESOLVER = new PathMatchingResourcePatternResolver();
 
-    private static final Logger LOGGER = Logger.getLogger(HibernateConfiguration.class);
+    private static final Logger LOGGER = LogManager.getLogger(HibernateConfiguration.class);
 
     private boolean isInTestMode() {
         return Boolean.parseBoolean(System.getProperty("EHOUR_TEST", "false"));

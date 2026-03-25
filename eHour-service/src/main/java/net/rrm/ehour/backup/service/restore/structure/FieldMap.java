@@ -2,9 +2,9 @@ package net.rrm.ehour.backup.service.restore.structure;
 
 import com.google.common.collect.Maps;
 
-import javax.persistence.Embeddable;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
+import jakarta.persistence.Embeddable;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 import java.lang.reflect.Field;
 import java.util.Collection;
 import java.util.Map;

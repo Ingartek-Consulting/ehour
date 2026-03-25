@@ -28,13 +28,13 @@ import net.rrm.ehour.project.status.ProjectAssignmentStatus.Status;
 import net.rrm.ehour.project.status.ProjectAssignmentStatusService;
 import net.rrm.ehour.report.reports.element.AssignmentAggregateReportElement;
 import net.rrm.ehour.util.EhourConstants;
-import org.joda.time.DateTime;
-import org.joda.time.Interval;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationContext;
 import scala.collection.JavaConversions;
 import scala.collection.mutable.Buffer;
@@ -49,7 +49,7 @@ import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.eq;
 import static org.mockito.Mockito.*;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class TimesheetPersistenceTest {
     private TimesheetPersistence persister;
 
@@ -77,7 +77,7 @@ public class TimesheetPersistenceTest {
 
     private DateTime baseDate = DateTime.now().withTimeAtStartOfDay();
 
-    @Before
+    @BeforeEach
     public void setUp() {
         persister = new TimesheetPersistence(timesheetDAO, commentDao, statusService, projectManagerNotifierService, timesheetLockService, context);
 

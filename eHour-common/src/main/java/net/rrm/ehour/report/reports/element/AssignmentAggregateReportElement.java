@@ -16,13 +16,13 @@
 
 package net.rrm.ehour.report.reports.element;
 
-import com.google.common.base.Optional;
+import java.util.Optional;
 import net.rrm.ehour.domain.ProjectAssignment;
-import org.apache.commons.lang.builder.EqualsBuilder;
-import org.apache.commons.lang.builder.HashCodeBuilder;
-import org.apache.commons.lang.builder.ToStringBuilder;
-import org.joda.time.Days;
-import org.joda.time.LocalDateTime;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+
+
 
 /**
  * ReportElement for aggregate reports
@@ -57,10 +57,10 @@ public class AssignmentAggregateReportElement implements Comparable<AssignmentAg
      * or for date ranges use the current date vs start & end date (if they're both null)
      */
     public Optional<Float> getProgressPercentage() {
-        Optional<Float> percentage = Optional.absent();
+        Optional<Float> percentage = Optional.empty();
 
         if (projectAssignment == null) {
-            return Optional.absent();
+            return Optional.empty();
         }
 
         if (projectAssignment.getAssignmentType().isAllottedType()) {
@@ -74,17 +74,17 @@ public class AssignmentAggregateReportElement implements Comparable<AssignmentAg
         } else if (projectAssignment.getAssignmentType().isDateType() &&
                 projectAssignment.getDateStart() != null &&
                 projectAssignment.getDateEnd() != null) {
-            LocalDateTime now = LocalDateTime.now();
-            LocalDateTime start = new LocalDateTime(projectAssignment.getDateStart());
-            LocalDateTime end = new LocalDateTime(projectAssignment.getDateEnd());
+            LocalDateTime now = java.time.LocalDateTime.now();
+            LocalDateTime start = projectAssignment.getDateStart().toInstant().atZone(java.time.ZoneId.systemDefault()).toLocalDateTime();
+            LocalDateTime end = projectAssignment.getDateEnd().toInstant().atZone(java.time.ZoneId.systemDefault()).toLocalDateTime();
 
             if (now.isBefore(start)) {
                 percentage = Optional.of(0f);
             } else if (now.isAfter(end)) {
                 percentage = Optional.of(100f);
             } else {
-                float totalRange = Days.daysBetween(start, end).getDays();
-                float daysConsumed = Days.daysBetween(start, now).getDays();
+                float totalRange = (float) ChronoUnit.DAYS.between(start, end);
+                float daysConsumed = (float) ChronoUnit.DAYS.between(start, now);
 
                 percentage = Optional.of((daysConsumed / totalRange) * 100);
             }
@@ -124,7 +124,7 @@ public class AssignmentAggregateReportElement implements Comparable<AssignmentAg
             }
         }
 
-        return Optional.absent();
+        return Optional.empty();
     }
 
     public ProjectAssignment getProjectAssignment() {

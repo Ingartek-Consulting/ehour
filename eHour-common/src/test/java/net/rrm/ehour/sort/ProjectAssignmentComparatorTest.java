@@ -17,7 +17,7 @@
 package net.rrm.ehour.sort;
 
 import net.rrm.ehour.domain.ProjectAssignmentObjectMother;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import static org.junit.Assert.assertTrue;
 

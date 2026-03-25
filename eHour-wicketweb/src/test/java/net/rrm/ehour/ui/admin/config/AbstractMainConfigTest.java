@@ -25,17 +25,17 @@ import net.rrm.ehour.sysinfo.SystemInfo;
 import net.rrm.ehour.sysinfo.SystemInfoService;
 import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
 import net.rrm.ehour.user.service.UserService;
-import org.junit.Before;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.io.Serializable;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public abstract class AbstractMainConfigTest extends BaseSpringWebAppTester implements Serializable {
     public static final String FORM_PATH = "configTabs:panel:border:greySquaredFrame:border_body:form";
 
@@ -53,7 +53,7 @@ public abstract class AbstractMainConfigTest extends BaseSpringWebAppTester impl
     @Mock
     protected IPersistConfiguration iPersistConfiguration;
 
-    @Before
+    @BeforeEach
     public void before() throws Exception {
         EhourHomeUtil.setEhourHome("src/test/resources");
 

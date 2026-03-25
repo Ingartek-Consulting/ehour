@@ -10,8 +10,8 @@ import net.rrm.ehour.domain.Configuration;
 import net.rrm.ehour.persistence.config.dao.BinaryConfigurationDao;
 import net.rrm.ehour.persistence.config.dao.ConfigurationDao;
 import net.rrm.ehour.persistence.value.ImageLogo;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -35,7 +35,7 @@ public class ConfigurationServiceImplTest {
     @Mock
     private BinaryConfigurationDao binaryConfigDao;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         EhourHomeUtil.setEhourHome("src/test/resources");
 

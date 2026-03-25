@@ -21,8 +21,8 @@ import net.rrm.ehour.report.service.DetailedReportService;
 import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
 import net.rrm.ehour.ui.report.cache.ReportCacheService;
 import org.apache.wicket.markup.html.basic.Label;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.mock;
@@ -35,7 +35,7 @@ import static org.mockito.Mockito.when;
 public class DetailedReportPanelTest extends BaseSpringWebAppTester {
     private DetailedReportService detailedReportService;
 
-    @Before
+    @BeforeEach
     public void setup() {
         detailedReportService = mock(DetailedReportService.class);
         getMockContext().putBean("detailedReportService", detailedReportService);

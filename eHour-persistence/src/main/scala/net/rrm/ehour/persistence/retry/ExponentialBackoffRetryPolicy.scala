@@ -2,12 +2,13 @@ package net.rrm.ehour.persistence.retry
 
 import java.util.Random
 
-import org.apache.log4j.Logger
+import org.apache.logging.log4j.LogManager
+import org.apache.logging.log4j.Logger
 import org.hibernate.HibernateException
 
 object ExponentialBackoffRetryPolicy {
   private final val MaxAttempts = 5
-  private final val Log = Logger.getLogger(ExponentialBackoffRetryPolicy.getClass)
+  private final val Log = LogManager.getLogger(ExponentialBackoffRetryPolicy.getClass)
 
   def retry[T](op: => T, maxAttempts:Int = MaxAttempts) = {
     def execOrWait(waitTimes: Seq[Int], lastException: Option[HibernateException]): T = {

@@ -1,11 +1,12 @@
 package net.rrm.ehour.appconfig;
 
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 /**
  * Ehour System Config represents the config found in ehour.properties, a more low-level config for eHour

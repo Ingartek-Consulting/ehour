@@ -4,8 +4,8 @@ import net.rrm.ehour.report.criteria.ReportCriteria;
 import net.rrm.ehour.report.service.DetailedReportService;
 import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
 import net.rrm.ehour.ui.common.wicket.Model;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
@@ -18,7 +18,7 @@ public class DetailedReportExcelTest extends BaseSpringWebAppTester {
     @Mock
     private DetailedReportService detailedReportService;
 
-    @Before
+    @BeforeEach
     public void set_up() {
         MockitoAnnotations.initMocks(this);
 

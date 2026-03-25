@@ -1,15 +1,11 @@
 package nl.tecon.highcharts.json
 
-import org.joda.time.DateTime
-import net.liftweb.json.JsonAST.JString
-import net.liftweb.json._
+import com.fasterxml.jackson.core.JsonGenerator
+import com.fasterxml.jackson.databind.{JsonSerializer, SerializerProvider}
+import java.time.LocalDate
 
-class DateTimeSerializer extends Serializer[DateTime] {
-  override def serialize(implicit format: Formats) = {
-    case d: DateTime =>  JString("Date.UTC(%d,%d, %d)" format(d.getYear, d.getMonthOfYear - 1, d.getDayOfMonth))
-  }
-
-  def deserialize(implicit format: Formats): PartialFunction[(TypeInfo, JValue), DateTime] = {
-    throw new IllegalArgumentException("Not implemented")
+class LocalDateJsSerializer extends JsonSerializer[LocalDate] {
+  override def serialize(d: LocalDate, gen: JsonGenerator, serializers: SerializerProvider): Unit = {
+    gen.writeString("Date.UTC(%d,%d,%d)".format(d.getYear, d.getMonthValue - 1, d.getDayOfMonth))
   }
 }

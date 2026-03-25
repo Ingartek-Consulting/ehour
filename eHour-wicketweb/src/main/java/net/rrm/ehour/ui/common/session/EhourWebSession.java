@@ -16,7 +16,7 @@
 
 package net.rrm.ehour.ui.common.session;
 
-import com.google.common.base.Optional;
+import java.util.Optional;
 import net.rrm.ehour.audit.service.AuditService;
 import net.rrm.ehour.config.EhourConfig;
 import net.rrm.ehour.config.EhourConfigCache;
@@ -30,7 +30,8 @@ import net.rrm.ehour.ui.EhourWebApplication;
 import net.rrm.ehour.ui.common.authorization.AuthUser;
 import net.rrm.ehour.ui.common.util.WebUtils;
 import net.rrm.ehour.util.DateUtil;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.apache.wicket.Session;
 import org.apache.wicket.authroles.authentication.AuthenticatedWebSession;
 import org.apache.wicket.authroles.authorization.strategies.role.Roles;
@@ -67,9 +68,9 @@ public class EhourWebSession extends AuthenticatedWebSession {
     private UserSelectedCriteria userSelectedCriteria;
     private Boolean hideInactiveSelections = true;
 
-    private Optional<AuthUser> impersonatingAuthUser = Optional.absent();
+    private Optional<AuthUser> impersonatingAuthUser = Optional.empty();
 
-    private static final Logger LOGGER = Logger.getLogger(EhourWebSession.class);
+    private static final Logger LOGGER = LogManager.getLogger(EhourWebSession.class);
 
     public EhourWebSession(Request req) {
         super(req);
@@ -326,7 +327,7 @@ public class EhourWebSession extends AuthenticatedWebSession {
             User originalUser = getUser();
             logAndAuditStopImpersonation(originalUser, impUser);
 
-            impersonatingAuthUser = Optional.absent();
+            impersonatingAuthUser = Optional.empty();
         }
 
         clearUserSelectedReportCriteria();

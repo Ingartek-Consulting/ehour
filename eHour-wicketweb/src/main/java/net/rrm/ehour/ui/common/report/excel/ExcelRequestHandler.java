@@ -3,8 +3,8 @@ package net.rrm.ehour.ui.common.report.excel;
 import org.apache.wicket.request.IRequestCycle;
 import org.apache.wicket.request.IRequestHandler;
 
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletResponse;
 
 public class ExcelRequestHandler implements IRequestHandler {
     public enum Format {

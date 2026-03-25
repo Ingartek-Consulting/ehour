@@ -7,7 +7,8 @@ import net.rrm.ehour.ui.common.session.EhourWebSession
 import net.rrm.ehour.ui.common.util.WebUtils
 import net.rrm.ehour.ui.report.cache.ReportCacheService
 import net.rrm.ehour.util._
-import org.apache.log4j.Logger
+import org.apache.logging.log4j.LogManager
+import org.apache.logging.log4j.Logger
 import org.apache.wicket.model.StringResourceModel
 import org.apache.wicket.spring.injection.annot.SpringBean
 import org.wicketstuff.rest.annotations.MethodMapping
@@ -21,7 +22,7 @@ import scala.collection.convert.WrapAsJava
 object DetailedReportRESTResource {
   def apply: DetailedReportRESTResource = new DetailedReportRESTResource(new JsonWebSerialDeserial(new GsonObjectSerialDeserial(GsonSerializer.create)))
 
-  private final val LOG = Logger.getLogger(classOf[DetailedReportRESTResource])
+  private final val LOG = LogManager.getLogger(classOf[DetailedReportRESTResource])
 }
 
 class DetailedReportRESTResource(serializer: IWebSerialDeserial) extends AbstractRestResource[IWebSerialDeserial](serializer) {

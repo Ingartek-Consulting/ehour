@@ -5,8 +5,8 @@ import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
 import net.rrm.ehour.user.service.UserService;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.util.tester.FormTester;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
@@ -15,7 +15,7 @@ import org.springframework.security.authentication.BadCredentialsException;
 import static org.mockito.Mockito.doThrow;
 
 public class ChangePasswordPanelTest extends BaseSpringWebAppTester {
-    @Before
+    @BeforeEach
     public void setup() {
         MockitoAnnotations.initMocks(this);
         getMockContext().putBean("userService", userService);

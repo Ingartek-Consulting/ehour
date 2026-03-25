@@ -24,13 +24,12 @@ import net.rrm.ehour.ui.common.event.AjaxEventHook;
 import net.rrm.ehour.ui.common.event.EventPublisher;
 import net.rrm.ehour.ui.common.event.PayloadAjaxEvent;
 import net.rrm.ehour.ui.common.session.EhourWebSession;
-import org.joda.time.DateTimeConstants;
-import org.joda.time.LocalDate;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Arrays;
 import java.util.Calendar;
@@ -44,12 +43,12 @@ import static org.mockito.Mockito.when;
  * @author thies
  */
 @SuppressWarnings("deprecation")
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class CalendarPanelTest extends BaseSpringWebAppTester {
     @Mock
     private IOverviewTimesheet overviewTimesheet;
 
-    @Before
+    @BeforeEach
     public void before() throws Exception {
         getMockContext().putBean(overviewTimesheet);
     }
@@ -127,7 +126,7 @@ public class CalendarPanelTest extends BaseSpringWebAppTester {
     }
 
     private List<LocalDate> generateBookDays() {
-        LocalDate bookedDay = new LocalDate(2007, DateTimeConstants.DECEMBER, 15);
+        java.time.LocalDate bookedDay = java.time.LocalDate.of(2007, 12, 15);
 
         return Arrays.asList(bookedDay);
     }

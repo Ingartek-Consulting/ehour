@@ -29,7 +29,7 @@ import net.rrm.ehour.ui.timesheet.model.TimesheetContainer;
 import net.rrm.ehour.ui.timesheet.panel.renderer.TimesheetIconRenderFactory;
 import net.rrm.ehour.ui.timesheet.panel.renderer.TimesheetIconRenderFactoryCollection;
 import net.rrm.ehour.util.DateUtil;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.Component;
 import org.apache.wicket.MarkupContainer;

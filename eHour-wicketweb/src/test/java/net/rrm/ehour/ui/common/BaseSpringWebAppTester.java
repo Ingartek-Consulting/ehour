@@ -22,8 +22,8 @@ import org.apache.wicket.authroles.authorization.strategies.role.Roles;
 import org.apache.wicket.markup.html.panel.EmptyPanel;
 import org.apache.wicket.resource.loader.IStringResourceLoader;
 import org.apache.wicket.spring.injection.annot.SpringComponentInjector;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 
 import java.util.Locale;
 
@@ -35,7 +35,7 @@ public class BaseSpringWebAppTester extends AbstractSpringTester {
     public TestEhourWebApplication webApp;
 
     @SuppressWarnings("serial")
-    @Before
+    @BeforeEach
     public final void setUp() throws Exception {
         setUp(null);
     }
@@ -63,7 +63,7 @@ public class BaseSpringWebAppTester extends AbstractSpringTester {
         bypassStringResourceLoading();
     }
 
-    @After
+    @AfterEach
     public final void resetSpringContext() {
         clearMockContext();
     }

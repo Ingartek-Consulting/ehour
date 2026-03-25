@@ -19,7 +19,7 @@ package net.rrm.ehour.project.util;
 import com.google.common.collect.Lists;
 import net.rrm.ehour.domain.Project;
 import net.rrm.ehour.domain.User;
-import org.apache.commons.lang.builder.CompareToBuilder;
+import org.apache.commons.lang3.builder.CompareToBuilder;
 
 import java.util.*;
 

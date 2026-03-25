@@ -5,10 +5,9 @@ import net.rrm.ehour.data.DateRange;
 import net.rrm.ehour.domain.TimesheetComment;
 import net.rrm.ehour.domain.TimesheetCommentId;
 import net.rrm.ehour.persistence.dao.AbstractAnnotationDaoTest;
-import org.joda.time.DateTimeConstants;
-import org.joda.time.Interval;
-import org.joda.time.LocalDate;
-import org.junit.Test;
+
+
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.Calendar;
@@ -45,8 +44,9 @@ public class TimesheetCommentDaoHibernateImplTest extends AbstractAnnotationDaoT
 
     @Test
     public void should_find_entries_in_range() {
-        Interval i = new Interval(new LocalDate(2007, DateTimeConstants.JANUARY, 13).toDateTimeAtCurrentTime(),
-                new LocalDate(2007, DateTimeConstants.JANUARY, 22).toDateTimeAtCurrentTime());
+        net.rrm.ehour.data.DateRange i = new net.rrm.ehour.data.DateRange(
+                java.util.Date.from(java.time.LocalDate.of(2007, 1, 13).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant()),
+                java.util.Date.from(java.time.LocalDate.of(2007, 1, 22).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant()));
 
         List<TimesheetComment> comments = timesheetCommentDao.findCommentBetween(new DateRange(i));
 
@@ -57,8 +57,9 @@ public class TimesheetCommentDaoHibernateImplTest extends AbstractAnnotationDaoT
 
     @Test
     public void should_find_entries_in_range_for_users() {
-        Interval i = new Interval(new LocalDate(2007, DateTimeConstants.JANUARY, 1).toDateTimeAtCurrentTime(),
-                new LocalDate(2007, DateTimeConstants.JANUARY, 30).toDateTimeAtCurrentTime());
+        net.rrm.ehour.data.DateRange i = new net.rrm.ehour.data.DateRange(
+                java.util.Date.from(java.time.LocalDate.of(2007, 1, 1).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant()),
+                java.util.Date.from(java.time.LocalDate.of(2007, 1, 30).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant()));
 
         List<TimesheetComment> comments = timesheetCommentDao.findCommentBetweenForUsers(Lists.newArrayList(2, 3), new DateRange(i));
         assertEquals(2, comments.get(0).getCommentId().getUserId().intValue());

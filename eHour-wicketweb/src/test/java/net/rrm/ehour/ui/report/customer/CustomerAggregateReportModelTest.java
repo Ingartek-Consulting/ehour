@@ -22,8 +22,8 @@ import net.rrm.ehour.report.reports.AggregateReportDataObjectMother;
 import net.rrm.ehour.report.service.AggregateReportService;
 import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
 import net.rrm.ehour.ui.report.customer.CustomerAggregateReportModel;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Matchers.any;
@@ -41,7 +41,7 @@ public class CustomerAggregateReportModelTest extends BaseSpringWebAppTester
 {
 	private AggregateReportService aggregateReportService;
 
-	@Before
+	@BeforeEach
 	public void setup() throws Exception
 	{
 		aggregateReportService = mock(AggregateReportService.class);

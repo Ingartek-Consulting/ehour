@@ -1,10 +1,9 @@
 package net.rrm.ehour.ui.common.panel.calendar;
 
 import net.rrm.ehour.timesheet.service.IOverviewTimesheet;
-import org.joda.time.DateTimeConstants;
-import org.joda.time.LocalDate;
-import org.junit.Before;
-import org.junit.Test;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
@@ -24,7 +23,7 @@ public class CalendarWeekFactoryTest {
 
     private CalendarWeekFactory factory;
 
-    @Before
+    @BeforeEach
     public void init_subject() {
         MockitoAnnotations.initMocks(this);
 
@@ -54,7 +53,7 @@ public class CalendarWeekFactoryTest {
     @Test
     public void should_create_weeks_for_february_2013() {
         GregorianCalendar requestedMonth = new GregorianCalendar(2013, Calendar.FEBRUARY, 1);
-        LocalDate bookedDay = new LocalDate(2013, DateTimeConstants.FEBRUARY, 3);
+        java.time.LocalDate bookedDay = java.time.LocalDate.of(2013, 2, 3);
         when(overviewTimesheet.getBookedDaysMonthOverview(1, requestedMonth)).thenReturn(Arrays.asList(bookedDay));
 
         List<CalendarWeek> weeks = factory.createWeeks(Calendar.MONDAY, 1, requestedMonth);

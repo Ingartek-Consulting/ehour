@@ -2,7 +2,7 @@ package net.rrm.ehour.persistence.mail.dao;
 
 import net.rrm.ehour.domain.MailLog;
 import net.rrm.ehour.persistence.dao.AbstractAnnotationDaoTest;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import scala.collection.immutable.List;
 

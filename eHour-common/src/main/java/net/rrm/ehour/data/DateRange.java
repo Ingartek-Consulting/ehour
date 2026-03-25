@@ -17,12 +17,12 @@
 package net.rrm.ehour.data;
 
 import net.rrm.ehour.util.DateUtil;
-import org.apache.commons.lang.builder.EqualsBuilder;
-import org.apache.commons.lang.builder.HashCodeBuilder;
-import org.joda.time.DateTime;
-import org.joda.time.Interval;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.io.Serializable;
+import java.time.Instant;
+import java.time.ZoneId;
 import java.util.Date;
 
 /**
@@ -43,11 +43,6 @@ public class DateRange implements Serializable {
         setDateEnd(dateEnd);
     }
 
-    public DateRange(Interval range) {
-        setDateStart(range.getStart().toDate());
-        setDateEnd(range.getEnd().toDate());
-    }
-
     public Date getDateEnd() {
         return dateEnd;
     }
@@ -56,12 +51,27 @@ public class DateRange implements Serializable {
         return dateStart == null && dateEnd == null;
     }
 
-    public Interval toInterval() {
-        Date start = getDateStart();
-        Date end = getDateEnd();
-        return new Interval(start != null ? new DateTime(start) : new DateTime().minusYears(100),
-                end != null ? new DateTime(end) : new DateTime().plusYears(100));
+    /**
+     * Check whether a date falls within this range (inclusive).
+     */
+    public boolean contains(Date date) {
+        if (isOpenEnded()) {
+            return true;
+        }
+        Date start = dateStart != null ? dateStart : Date.from(Instant.EPOCH);
+        Date end = dateEnd != null ? dateEnd : Date.from(Instant.now().plusSeconds(Long.MAX_VALUE / 1000));
+        return !date.before(start) && !date.after(end);
+    }
 
+    /**
+     * Check whether this range overlaps with another range.
+     */
+    public boolean overlaps(DateRange other) {
+        Date thisStart = this.dateStart != null ? this.dateStart : Date.from(Instant.EPOCH);
+        Date thisEnd = this.dateEnd != null ? this.dateEnd : Date.from(Instant.now().plusSeconds(3153600000L));
+        Date otherStart = other.dateStart != null ? other.dateStart : Date.from(Instant.EPOCH);
+        Date otherEnd = other.dateEnd != null ? other.dateEnd : Date.from(Instant.now().plusSeconds(3153600000L));
+        return !thisStart.after(otherEnd) && !thisEnd.before(otherStart);
     }
 
     /**

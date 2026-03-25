@@ -5,9 +5,10 @@ import net.rrm.ehour.backup.service.restore.structure.FieldDefinition;
 import net.rrm.ehour.backup.service.restore.structure.FieldMap;
 import net.rrm.ehour.backup.service.restore.structure.FieldMapFactory;
 import net.rrm.ehour.domain.DomainObject;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
-import javax.persistence.Id;
+import jakarta.persistence.Id;
 import java.io.Serializable;
 import java.lang.reflect.Field;
 import java.util.Map;
@@ -17,7 +18,7 @@ import java.util.Map;
  *         Created on: 11/28/10 - 1:43 AM
  */
 public class EntityParserDaoValidatorImpl implements EntityParserDao {
-    private static final Logger LOG = Logger.getLogger(EntityParserDaoValidatorImpl.class);
+    private static final Logger LOG = LogManager.getLogger(EntityParserDaoValidatorImpl.class);
 
     private int id;
     private Map<Class<?>, Integer> persistCount;

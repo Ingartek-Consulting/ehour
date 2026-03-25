@@ -1,8 +1,8 @@
 package net.rrm.ehour.config;
 
-import org.apache.commons.lang.StringUtils;
-import org.joda.time.DateTimeZone;
+import org.apache.commons.lang3.StringUtils;
 
+import java.time.ZoneId;
 import java.util.TimeZone;
 
 public class EhourConfigUtil {
@@ -11,9 +11,9 @@ public class EhourConfigUtil {
 
     public static TimeZone getTzAsTimeZone(EhourConfig config) {
         if (StringUtils.isNotBlank(config.getTimeZone())) {
-            return DateTimeZone.forID(config.getTimeZone()).toTimeZone();
+            return TimeZone.getTimeZone(ZoneId.of(config.getTimeZone()));
         } else {
-            return DateTimeZone.getDefault().toTimeZone();
+            return TimeZone.getDefault();
         }
     }
 }

@@ -1,6 +1,6 @@
 package net.rrm.ehour.update;
 
-import com.google.common.base.Optional;
+import java.util.Optional;
 
 public interface LatestVersionFetcher {
     Optional<String> getLatestVersionNumber(String currentVersion, boolean isScheduled);

@@ -31,8 +31,7 @@ import net.rrm.ehour.timesheet.dto.TimesheetOverview;
 import net.rrm.ehour.timesheet.dto.UserProjectStatus;
 import net.rrm.ehour.timesheet.dto.WeekOverview;
 import net.rrm.ehour.util.DateUtil;
-import org.joda.time.Interval;
-import org.joda.time.LocalDate;
+import java.time.LocalDate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import scala.collection.Seq;
@@ -143,16 +142,16 @@ public class TimesheetServiceImpl implements IOverviewTimesheet {
      * @param requestedMonth
      * @return List with Integers of complete booked days
      */
-    public List<LocalDate> getBookedDaysMonthOverview(Integer userId, Calendar requestedMonth) {
+    public List<java.time.LocalDate> getBookedDaysMonthOverview(Integer userId, Calendar requestedMonth) {
         DateRange monthRange = DateUtil.calendarToMonthRange(requestedMonth);
 
         List<BookedDay> bookedDays = timesheetDAO.getBookedHoursperDayInRange(userId, monthRange);
-        List<LocalDate> fullyBookedDays = new ArrayList<>();
+        List<java.time.LocalDate> fullyBookedDays = new ArrayList<>();
 
         for (BookedDay bookedDay : bookedDays) {
             if (bookedDay.getHours() != null &&
                     bookedDay.getHours().floatValue() >= configuration.getCompleteDayHours()) {
-                fullyBookedDays.add(new LocalDate(bookedDay.getDate()));
+                fullyBookedDays.add(bookedDay.getDate().toInstant().atZone(java.time.ZoneId.systemDefault()).toLocalDate());
             }
         }
 
@@ -213,7 +212,7 @@ public class TimesheetServiceImpl implements IOverviewTimesheet {
         TimesheetComment comment = timesheetCommentDAO.findById(new TimesheetCommentId(user.getUserId(), range.getDateStart()));
         List<ProjectAssignment> assignments = projectAssignmentService.getProjectAssignmentsForUser(user.getUserId(), range);
 
-        Seq<Interval> lockedDatesAsIntervals = timesheetLockService.findLockedDatesInRange(range.getDateStart(), range.getDateEnd(), user);
+        Seq<net.rrm.ehour.data.DateRange> lockedDatesAsIntervals = timesheetLockService.findLockedDatesInRange(range.getDateStart(), range.getDateEnd(), user);
         List<Date> lockedDates = TimesheetLockService$.MODULE$.intervalToJavaDates(lockedDatesAsIntervals);
 
         return new WeekOverview(timesheetEntries, comment, assignments, range, user, lockedDates);

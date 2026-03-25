@@ -1,8 +1,8 @@
 package net.rrm.ehour.config;
 
 import net.rrm.ehour.appconfig.EhourSystemConfig;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -14,7 +14,7 @@ import static org.junit.Assert.assertThat;
 public class TranslationDiscoveryTest {
     private TranslationDiscovery discovery;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         EhourSystemConfig config1 = new EhourSystemConfig("src", "%ehour.home%/test/resources/i18n");
         discovery = new TranslationDiscovery(config1);

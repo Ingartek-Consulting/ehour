@@ -5,7 +5,8 @@ import net.rrm.ehour.backup.domain.ImportException;
 import net.rrm.ehour.backup.domain.ParseSession;
 import net.rrm.ehour.config.ConfigurationItem;
 import net.rrm.ehour.domain.Configuration;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLEventReader;
@@ -19,7 +20,7 @@ import javax.xml.stream.events.XMLEvent;
  *         Created on: 12/6/10 - 3:40 PM
  */
 public class XmlParser {
-    private static final Logger LOG = Logger.getLogger(XmlParser.class);
+    private static final Logger LOG = LogManager.getLogger(XmlParser.class);
     private final ParseContext ctx;
 
     public XmlParser(ParseContext ctx) {

@@ -1,32 +1,36 @@
 package net.rrm.ehour.ui.manage.lock
 
 import java.text.SimpleDateFormat
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 import java.util.{Date, Locale}
 
-import com.github.nscala_time.time.Imports._
 import net.rrm.ehour.domain.TimesheetLock
 import net.rrm.ehour.ui.common.model.AdminBackingBeanImpl
 import net.rrm.ehour.util.DateUtil
-import org.joda.time.Days
 
 class LockAdminBackingBean(val lock: TimesheetLock) extends AdminBackingBeanImpl[TimesheetLock] {
   override def getDomainObject: TimesheetLock = lock
 
   def getLock = lock
 
-  def isNew = lock.getPK == null
+  def isNew: Boolean = lock.getPK == null
 
-  def updateName(formattingLocale: Locale) = {
+  def updateName(formattingLocale: Locale): LockAdminBackingBean = {
     lock.setName(LockAdminBackingBean.determineName(lock.getDateStart, lock.getDateEnd, formattingLocale))
     this
   }
 
-  override def isDeletable = !isNew
+  override def isDeletable: Boolean = !isNew
 }
 
 object LockAdminBackingBean {
   def determineName(startDate: Date, endDate: Date, formattingLocale: Locale): String = {
-    def formatForMonth(date: Date): String = DateTimeFormat.forPattern("MMMM, yyyy").withLocale(formattingLocale).print(new DateTime(date))
+    def formatForMonth(date: Date): String = {
+      val localDate = date.toInstant.atZone(ZoneId.systemDefault()).toLocalDate
+      DateTimeFormatter.ofPattern("MMMM, yyyy").withLocale(formattingLocale).format(localDate)
+    }
 
     if (startDate == null && endDate == null) {
       ""
@@ -35,17 +39,17 @@ object LockAdminBackingBean {
     } else if (endDate == null) {
       formatForMonth(startDate)
     } else {
-      val start = new DateTime(startDate)
-      val end = new DateTime(endDate)
+      val start = startDate.toInstant.atZone(ZoneId.systemDefault()).toLocalDate
+      val end = endDate.toInstant.atZone(ZoneId.systemDefault()).toLocalDate
 
-      val days = Days.daysBetween(start, end).getDays
+      val days = ChronoUnit.DAYS.between(start, end).toInt
       days / 7 match {
-        case 0 | 1 => "Week %s" format DateTimeFormat.forPattern("w, yyyy").withLocale(formattingLocale).print(start)
+        case 0 | 1 => "Week %s".format(start.format(DateTimeFormatter.ofPattern("w, yyyy").withLocale(formattingLocale)))
         case 3 | 4 | 5 => formatForMonth(startDate)
-        case 11 | 12 | 13 => "Q%d, %d" format((start.getMonthOfYear / 3) + 1, start.getYear)
+        case 11 | 12 | 13 => "Q%d, %d".format((start.getMonthValue / 3) + 1, start.getYear)
         case _ =>
           val formatter = new SimpleDateFormat(DateUtil.getPatternForDateLocale(formattingLocale), formattingLocale)
-          "%s - %s" format(formatter.format(startDate), formatter.format(endDate))
+          "%s - %s".format(formatter.format(startDate), formatter.format(endDate))
       }
     }
   }

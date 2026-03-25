@@ -8,8 +8,8 @@ import net.rrm.ehour.ui.common.report.AbstractExcelReport;
 import net.rrm.ehour.ui.report.detailed.DetailedReportDataObjectMother;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -21,7 +21,7 @@ public abstract class AbstractReportExcelTest extends BaseSpringWebAppTester {
     protected IModel<ReportCriteria> criteriaModel;
     private AggregateReportService aggregateReportService;
 
-    @Before
+    @BeforeEach
     public void before() throws Exception {
         aggregateReportService = mock(AggregateReportService.class);
         getMockContext().putBean("aggregateReportService", aggregateReportService);
@@ -32,7 +32,7 @@ public abstract class AbstractReportExcelTest extends BaseSpringWebAppTester {
                 .thenReturn(AggregateReportDataObjectMother.getAssignmentReportData());
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         verify(aggregateReportService).getAggregateReportData(criteriaModel.getObject());
 

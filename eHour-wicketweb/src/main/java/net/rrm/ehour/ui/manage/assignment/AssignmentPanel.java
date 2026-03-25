@@ -29,7 +29,8 @@ import net.rrm.ehour.ui.common.event.AjaxEventType;
 import net.rrm.ehour.ui.common.event.PayloadAjaxEvent;
 import net.rrm.ehour.ui.common.model.AdminBackingBean;
 import net.rrm.ehour.ui.common.panel.AbstractFormSubmittingPanel;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.event.Broadcast;
 import org.apache.wicket.markup.html.panel.Panel;
@@ -46,7 +47,7 @@ import java.util.List;
 @SuppressWarnings("serial")
 public class AssignmentPanel extends AbstractFormSubmittingPanel<Void> {
     private static final long serialVersionUID = -3721224427697057895L;
-    private static final Logger LOGGER = Logger.getLogger(AssignmentPanel.class);
+    private static final Logger LOGGER = LogManager.getLogger(AssignmentPanel.class);
 
     @SpringBean
     private ProjectAssignmentService assignmentService;

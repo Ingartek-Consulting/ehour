@@ -1,7 +1,8 @@
 package net.rrm.ehour.ui.common.converter;
 
 import net.rrm.ehour.config.EhourConfig;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.text.NumberFormat;
 import java.util.Currency;
@@ -9,7 +10,7 @@ import java.util.Currency;
 public class CurrencyConverter extends AbstractNumberConverter<Currency>
 {
 	private static final long serialVersionUID = 1717369597555092582L;
-	private static final Logger LOGGER = Logger.getLogger(CurrencyConverter.class);
+	private static final Logger LOGGER = LogManager.getLogger(CurrencyConverter.class);
 	
 	private static final CurrencyConverter instance = new CurrencyConverter();
 	

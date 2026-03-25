@@ -1,11 +1,11 @@
 package net.rrm.ehour.reminder
 
-import javax.annotation.PostConstruct
+import jakarta.annotation.PostConstruct
 
 import com.google.common.collect.Lists
 import net.rrm.ehour.config.EhourConfig
-import org.apache.commons.lang.StringUtils
-import org.apache.log4j.Logger
+import org.apache.commons.lang3.StringUtils
+import org.apache.logging.log4j.LogManager
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.context.annotation.{Bean, Configuration}
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler
@@ -31,7 +31,7 @@ class ReminderConfig {
 
 @Service
 class IScheduleReminders @Autowired()(taskRegistrar: ScheduledTaskRegistrar, config: EhourConfig, reminderService: ReminderService) {
-  private final val Log = Logger.getLogger(classOf[IScheduleReminders])
+  private final val Log = LogManager.getLogger(classOf[IScheduleReminders])
 
   @PostConstruct
   def scheduleReminders() {

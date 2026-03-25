@@ -9,8 +9,9 @@ import net.rrm.ehour.config.EhourConfigStub;
 import net.rrm.ehour.config.service.ConfigurationService;
 import net.rrm.ehour.domain.Configuration;
 import net.rrm.ehour.persistence.backup.dao.BackupDao;
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -29,7 +30,7 @@ import java.util.Map.Entry;
  */
 @Service("databaseBackupService")
 public class DatabaseBackupServiceImpl implements DatabaseBackupService {
-    private static final Logger LOGGER = Logger.getLogger(DatabaseBackupServiceImpl.class);
+    private static final Logger LOGGER = LogManager.getLogger(DatabaseBackupServiceImpl.class);
 
     private BackupDao backupDao;
     private ConfigurationService configurationService;

@@ -27,11 +27,11 @@ import net.rrm.ehour.report.service.DetailedReportService;
 import net.rrm.ehour.ui.admin.config.panel.SkinConfigPanel;
 import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
 import net.rrm.ehour.util.DateUtil;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -50,7 +50,7 @@ import static org.mockito.Mockito.when;
  *
  * @author Thies Edeling (thies@te-con.nl)
  */
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class TimesheetExcelExportTest extends BaseSpringWebAppTester {
     @Mock
     private DetailedReportService detailedReportService;
@@ -58,7 +58,7 @@ public class TimesheetExcelExportTest extends BaseSpringWebAppTester {
     @Mock
     private ConfigurationService configurationService;
 
-    @Before
+    @BeforeEach
     public void before() throws Exception {
         getConfig().setFirstDayOfWeek(Calendar.MONDAY);
 

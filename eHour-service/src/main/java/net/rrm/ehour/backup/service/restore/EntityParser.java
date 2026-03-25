@@ -9,10 +9,11 @@ import net.rrm.ehour.backup.service.restore.structure.FieldDefinition;
 import net.rrm.ehour.backup.service.restore.structure.FieldMap;
 import net.rrm.ehour.backup.service.restore.structure.FieldMapFactory;
 import net.rrm.ehour.domain.DomainObject;
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import javax.xml.stream.XMLEventReader;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.events.StartElement;
@@ -34,7 +35,7 @@ public class EntityParser {
 
     private XMLEventReader reader;
 
-    private static final Logger LOG = Logger.getLogger(EntityParser.class);
+    private static final Logger LOG = LogManager.getLogger(EntityParser.class);
 
     private static final Map<Class<?>, TypeTransformer<?>> transformerMap = new HashMap<>();
     private ParseSession status;

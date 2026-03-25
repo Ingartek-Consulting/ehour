@@ -1,39 +1,38 @@
 package net.rrm.ehour.timesheet.service
 
+import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
+import java.time.{LocalDate, ZoneId}
 import java.util.Date
 import java.{util => ju}
 
-import com.github.nscala_time.time.Imports._
 import com.google.common.collect.Lists
 import net.rrm.ehour.data.DateRange
 import net.rrm.ehour.domain.{Project, TimesheetEntry, TimesheetLock, User}
 import net.rrm.ehour.persistence.timesheet.dao.TimesheetDao
 import net.rrm.ehour.persistence.timesheetlock.dao.TimesheetLockDao
 import net.rrm.ehour.util._
-import org.joda.time.Days
-
-//import org.joda.time._
-
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 
 import scala.language.implicitConversions
+import scala.jdk.CollectionConverters._
 
 trait TimesheetLockService {
   def createNew(name: Option[String] = None, startDate: Date, endDate: Date, excludedUsers: ju.List[User]): TimesheetLock
 
   def updateExisting(id: Int, startDate: Date, endDate: Date, name: String, excludedUsers: ju.List[User]): TimesheetLock
 
-  def deleteLock(id: Int)
+  def deleteLock(id: Int): Unit
 
   def findAll(): List[TimesheetLock]
 
   def find(id: Int): Option[TimesheetLock]
 
-  def findLockedDatesInRange(startDate: Date, endDate: Date): Seq[Interval]
+  def findLockedDatesInRange(startDate: Date, endDate: Date): Seq[DateRange]
 
-  def findLockedDatesInRange(startDate: Date, endDate: Date, user: User): Seq[Interval]
+  def findLockedDatesInRange(startDate: Date, endDate: Date, user: User): Seq[DateRange]
 
   def isRangeLocked(startDate: Date, endDate: Date, user: User): Boolean
 
@@ -43,22 +42,30 @@ trait TimesheetLockService {
 object TimesheetLockService {
   def timesheetLockToLockedTimesheetList(xs: ju.List[TimesheetLock]): List[TimesheetLock] = toScala(xs)
 
-  def intervalToJavaDates(xs: Seq[Interval]): ju.List[Date] = {
-    def inc(d: DateTime, i: Interval, l: List[Date]): List[Date] =
-      if (d.isBefore(i.getEnd) || d.isEqual(i.getEnd))
-        inc(d.plusDays(1), i, d.toDate :: l)
+  def intervalToJavaDates(xs: Seq[DateRange]): ju.List[Date] = {
+    def dateToLocalDate(d: Date): LocalDate = d.toInstant.atZone(ZoneId.systemDefault()).toLocalDate
+
+    def inc(d: LocalDate, range: DateRange, l: List[Date]): List[Date] = {
+      val end = dateToLocalDate(range.getDateEnd)
+      if (!d.isAfter(end))
+        inc(d.plusDays(1), range, Date.from(d.atStartOfDay(ZoneId.systemDefault()).toInstant) :: l)
       else
         l.reverse
+    }
 
-    toJava(xs.map(i => inc(i.start, i, Nil)).flatten)
+    toJava(xs.flatMap(r => inc(dateToLocalDate(r.getDateStart), r, Nil)).toList)
   }
 
-  def isRangeLocked(startDate: Date, endDate: Date, lockedDates: Seq[Interval]): Boolean = {
-    val s = new DateTime(startDate).withTimeAtStartOfDay()
-    val e = new DateTime(endDate).withTimeAtStartOfDay()
-    lockedDates.size == 1 && lockedDates(0).getStart.withTimeAtStartOfDay().compareTo(s) == 0 && lockedDates(0).getEnd.withTimeAtStartOfDay().compareTo(e) == 0
+  def isRangeLocked(startDate: Date, endDate: Date, lockedDates: Seq[DateRange]): Boolean = {
+    val sLocal = startDate.toInstant.atZone(ZoneId.systemDefault()).toLocalDate
+    val eLocal = endDate.toInstant.atZone(ZoneId.systemDefault()).toLocalDate
+    lockedDates.size == 1 && {
+      val r = lockedDates.head
+      val rStart = r.getDateStart.toInstant.atZone(ZoneId.systemDefault()).toLocalDate
+      val rEnd = r.getDateEnd.toInstant.atZone(ZoneId.systemDefault()).toLocalDate
+      rStart == sLocal && rEnd == eLocal
+    }
   }
-
 }
 
 @Service("timesheetLockService")
@@ -83,20 +90,22 @@ class TimesheetLockServiceSpringImpl @Autowired()(lockDao: TimesheetLockDao, tim
   }
 
   @Transactional
-  def deleteLock(id: Int) {
+  def deleteLock(id: Int): Unit = {
     lockDao.deleteOnId(id)
   }
 
   private[service] def determineName(startDate: Date, endDate: Date): String = {
-    val start = new DateTime(startDate)
-    val end = new DateTime(endDate)
+    val start = startDate.toInstant.atZone(ZoneId.systemDefault()).toLocalDate
+    val end = endDate.toInstant.atZone(ZoneId.systemDefault()).toLocalDate
 
-    val days = Days.daysBetween(start, end).getDays
+    val days = ChronoUnit.DAYS.between(start, end).toInt
     days / 7 match {
-      case 1 => "Week %s" format DateTimeFormat.forPattern("w, yyyy").print(start)
-      case 4 | 5 => DateTimeFormat.forPattern("MMMM, yyyy").print(start)
-      case 11 | 12 | 13 => "Quarter %d, %d" format((start.getMonthOfYear / 3) + 1, start.getYear)
-      case _ => "%s - %s" format(DateTimeFormat.forPattern("dd MM yyyy").print(start), DateTimeFormat.forPattern("dd MM yyyy").print(end))
+      case 1 => "Week %s".format(start.format(DateTimeFormatter.ofPattern("w, yyyy")))
+      case 4 | 5 => start.format(DateTimeFormatter.ofPattern("MMMM, yyyy"))
+      case 11 | 12 | 13 => "Quarter %d, %d".format((start.getMonthValue / 3) + 1, start.getYear)
+      case _ => "%s - %s".format(
+        start.format(DateTimeFormatter.ofPattern("dd MM yyyy")),
+        end.format(DateTimeFormatter.ofPattern("dd MM yyyy")))
     }
   }
 
@@ -107,61 +116,44 @@ class TimesheetLockServiceSpringImpl @Autowired()(lockDao: TimesheetLockDao, tim
     case null => None
   }
 
-  override def findLockedDatesInRange(startDate: Date, endDate: Date): Seq[Interval] =
-    mergeDatesToInterval(startDate, endDate, lockDao.findMatchingLock(startDate, endDate))
+  override def findLockedDatesInRange(startDate: Date, endDate: Date): Seq[DateRange] =
+    mergeDatesToIntervals(startDate, endDate, lockDao.findMatchingLock(startDate, endDate))
 
-  import scala.collection.JavaConversions._
-
-  override def findLockedDatesInRange(startDate: Date, endDate: Date, user: User): Seq[Interval] = {
+  override def findLockedDatesInRange(startDate: Date, endDate: Date, user: User): Seq[DateRange] = {
     val locks = lockDao.findMatchingLock(startDate, endDate)
-
-    val filteredLocks = locks.filterNot(_.getExcludedUsers.contains(user))
-
-    mergeDatesToInterval(startDate, endDate, filteredLocks)
+    val filteredLocks: ju.List[TimesheetLock] = locks.asScala.filterNot(_.getExcludedUsers.contains(user)).asJava
+    mergeDatesToIntervals(startDate, endDate, filteredLocks)
   }
-
 
   override def isRangeLocked(startDate: Date, endDate: Date, user: User): Boolean =
     TimesheetLockService.isRangeLocked(startDate, endDate, findLockedDatesInRange(startDate, endDate, user))
 
+  private def mergeDatesToIntervals(startDate: Date, endDate: Date, locks: ju.List[TimesheetLock]): Seq[DateRange] = {
+    val requestedRange = new DateRange(startDate, endDate)
+    val lockRanges = locks.asScala.map(l => new DateRange(l.getDateStart, l.getDateEnd)).toList
 
-
-  import scala.collection.JavaConversions._
-
-  private def mergeDatesToInterval(startDate: Date, endDate: Date, dates: ju.List[TimesheetLock]): Seq[Interval] = {
-    implicit def dateToDateTime(d: Date): DateTime = LocalDate.fromDateFields(d).toDateTimeAtStartOfDay
-
-    def overlapsAtEdges(i: Interval, r: Interval) = {
-      def isOverlappingAtStart = r.start equals i.end
-      def overlapsAtStart = if (isOverlappingAtStart) Some(new Interval(r.start, r.start)) else None
-
-      def isOverlappingAtEnd = r.end equals i.start
-      def overlapsAtEnd = if (isOverlappingAtEnd) Some(new Interval(r.end, r.end)) else None
-
-      overlapsAtStart orElse overlapsAtEnd
+    // Find overlapping ranges
+    val overlapping = lockRanges.filter(r => requestedRange.overlaps(r)).map { r =>
+      // Intersect with requested range
+      val intStart = if (r.getDateStart.before(requestedRange.getDateStart)) requestedRange.getDateStart else r.getDateStart
+      val intEnd = if (r.getDateEnd.after(requestedRange.getDateEnd)) requestedRange.getDateEnd else r.getDateEnd
+      new DateRange(intStart, intEnd)
     }
 
-    val lockIntervals = dates.map(l => new Interval(l.getDateStart, l.getDateEnd)).toList
-
-    val requestedInterval = new Interval(startDate, endDate)
-    def intervalsThatOverlap = lockIntervals.map(i => requestedInterval overlap i match {
-      case o: Interval => Some(o)
-      case null => overlapsAtEdges(i, requestedInterval)
-    }).flatten
-
-    val overlaps = intervalsThatOverlap
-
-    def mergeIntervals(current: Interval, stack: Seq[Interval], merged: Seq[Interval]): Seq[Interval] = {
+    // Merge overlapping intervals
+    def mergeRanges(current: DateRange, stack: Seq[DateRange], merged: Seq[DateRange]): Seq[DateRange] = {
       stack match {
-        case (x :: xs) if x.overlaps(current) || x.abuts(current) => mergeIntervals(new Interval(current.start, x.end), xs, merged)
-        case (x :: xs) => mergeIntervals(x, xs, current +: merged)
-        case Nil => current +: merged
+        case (x +: xs) if current.overlaps(x) || !current.getDateEnd.before(x.getDateStart) =>
+          val mergedEnd = if (current.getDateEnd.after(x.getDateEnd)) current.getDateEnd else x.getDateEnd
+          mergeRanges(new DateRange(current.getDateStart, mergedEnd), xs, merged)
+        case (x +: xs) => mergeRanges(x, xs, current +: merged)
+        case Seq() => current +: merged
       }
     }
 
-    (overlaps.sortWith(_.start isBefore _.start) match {
-      case (x :: xs) => mergeIntervals(x, xs, Seq())
-      case (xs) => xs
+    (overlapping.sortWith((a, b) => a.getDateStart.before(b.getDateStart)) match {
+      case (x :: xs) => mergeRanges(x, xs, Seq())
+      case xs => xs
     }).reverse
   }
 
@@ -192,4 +184,3 @@ case class AffectedUser(user: User = null, projects: Map[Project, Float] = Map()
 
   def hoursBooked = projects.foldLeft(0f)(_ + _._2)
 }
-

@@ -19,7 +19,7 @@ package net.rrm.ehour.ui.manage.customer;
 import net.rrm.ehour.customer.service.CustomerService;
 import net.rrm.ehour.domain.Customer;
 import net.rrm.ehour.ui.common.BaseSpringWebAppTester;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 

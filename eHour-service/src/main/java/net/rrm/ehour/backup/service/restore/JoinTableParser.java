@@ -2,7 +2,8 @@ package net.rrm.ehour.backup.service.restore;
 
 import net.rrm.ehour.backup.common.BackupConfig;
 import net.rrm.ehour.backup.common.BackupJoinTable;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLEventReader;
@@ -11,7 +12,7 @@ import javax.xml.stream.events.StartElement;
 import javax.xml.stream.events.XMLEvent;
 
 public class JoinTableParser {
-    private static final Logger LOG = Logger.getLogger(JoinTableParser.class);
+    private static final Logger LOG = LogManager.getLogger(JoinTableParser.class);
 
     private final XMLEventReader xmlReader;
     private final BackupConfig backupConfig;
